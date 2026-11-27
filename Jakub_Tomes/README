@@ -1,5 +1,3 @@
-hra
-databaze 
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS uzivatel (
@@ -19,3 +17,19 @@ CREATE TABLE IF NOT EXISTS vlna (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     cislo INTEGER NOT NULL UNIQUE CHECK (cislo > 0),
     rychlost INTEGER NOT NULL CHECK (rychlost > 0)
+);
+
+CREATE TABLE IF NOT EXISTS vlna_nepritel (
+    vlna_id INTEGER NOT NULL REFERENCES vlna(id),
+    typ_nepritele_id INTEGER NOT NULL REFERENCES typ_nepritele(id),
+    pocet INTEGER NOT NULL CHECK (pocet > 0),
+    PRIMARY KEY (vlna_id, typ_nepritele_id)
+);
+
+CREATE TABLE IF NOT EXISTS skore (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    uzivatel_id INTEGER NOT NULL REFERENCES uzivatel(id),
+    vlna_id INTEGER NOT NULL REFERENCES vlna(id),
+    body INTEGER NOT NULL CHECK (body >= 0),
+    datum TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
