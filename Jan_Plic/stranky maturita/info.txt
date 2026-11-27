@@ -1,8 +1,0 @@
-eshop/
-│
-├── index.html
-│
-├── css/
-│   └── style.css
-│
-└── images/
