@@ -29,7 +29,8 @@
                     <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">Vyprázdnit košík</button>
                 </form>
                 
-                <button style="background-color: #5cb85c; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">Přejít k pokladně</button>
+                <!-- Odkaz směřující na pokladnu -->
+                <a href="{{ url_for('pokladna') }}" style="background-color: #5cb85c; color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; display: inline-block;">Přejít k pokladně</a>
             </div>
             
         {% else %}

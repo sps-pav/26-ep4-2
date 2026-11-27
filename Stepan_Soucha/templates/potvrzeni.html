@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div style="text-align: center; background-color: white; padding: 40px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); max-width: 600px; margin: 40px auto;">
+        <h1 style="color: #5cb85c; border: none; margin-bottom: 10px;">Děkujeme za objednávku!</h1>
+        <p style="font-size: 18px;">Vaše objednávka číslo <strong>#{{ id_objednavky }}</strong> byla úspěšně přijata a zapsána do databáze.</p>
+        <br>
+        <a href="/katalog" class="btn-koupit" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 25px;">Zpět do katalogu</a>
+    </div>
+{% endblock %}

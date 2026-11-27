@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Dokončení objednávky</h1>
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+        <!-- Formulář pro doručovací údaje -->
+        <div style="flex: 1; min-width: 300px; background-color: white; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            <h2>Doručovací údaje</h2>
+            <form action="{{ url_for('pokladna') }}" method="POST">
+                <div style="margin-bottom: 15px;">
+                    <label for="jmeno" style="display: block; font-weight: bold; margin-bottom: 5px;">Jméno a příjmení:</label>
+                    <input type="text" id="jmeno" name="jmeno" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label for="email" style="display: block; font-weight: bold; margin-bottom: 5px;">E-mail:</label>
+                    <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label for="adresa" style="display: block; font-weight: bold; margin-bottom: 5px;">Doručovací adresa:</label>
+                    <textarea id="adresa" name="adresa" rows="3" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-koupit" style="font-size: 18px; padding: 12px;">Závazně objednat</button>
+            </form>
+        </div>
+
+        <!-- Souhrn objednávky -->
+        <div style="flex: 1; min-width: 300px; background-color: white; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0; height: fit-content; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            <h2>Souhrn zboží</h2>
+            <ul style="list-style-type: none; padding: 0;">
+                {% for polozka in karty %}
+                    <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 10px 0;">
+                        <span>{{ polozka['nazev'] }} ({{ polozka['mnozstvi'] }}x)</span>
+                        <strong>{{ polozka['mezisoucet'] }} Kč</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            <h3 style="text-align: right; color: #2c3e50; margin-top: 20px;">Celkem: {{ celkem }} Kč</h3>
+        </div>
+    </div>
+{% endblock %}

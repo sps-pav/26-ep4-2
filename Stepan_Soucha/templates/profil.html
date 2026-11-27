@@ -1,6 +1,95 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>Můj profil</h1>
-    <p>Přihlášení a správa uživatelského účtu.</p>
+    <h1>Uživatelský profil</h1>
+
+    <!-- Zobrazení chybových nebo potvrdzujících zpráv -->
+    {% if chybova_zpravat %}
+        <div style="background-color: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+            {{ chybova_zpravat }}
+        </div>
+    {% endif %}
+
+    {% if uzivatel %}
+        <!-- PŘIHLÁŠENÝ UŽIVATEL -->
+        <div style="background-color: white; padding: 25px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 30px;">
+            <h2>Vítej zpět, {{ uzivatel['jmeno'] }}!</h2>
+            <p><strong>E-mail:</strong> {{ uzivatel['email'] }}</p>
+            <p><strong>Rola účtu:</strong> {{ uzivatel['role'] }}</p>
+            
+            <form action="{{ url_for('odhlaseni') }}" method="POST" style="margin-top: 20px;">
+                <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">Odhlásit se</button>
+            </form>
+        </div>
+
+        <h2>Moje historie objednávek</h2>
+        <div style="background-color: white; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            {% if objednavky %}
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #dee2e6; text-align: left;">
+                            <th style="padding: 10px;">Číslo objednávky</th>
+                            <th style="padding: 10px;">Stav</th>
+                            <th style="padding: 10px; text-align: right;">Celková cena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for obj in objednavky %}
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px 10px;">#{{ obj['id'] }}</td>
+                                <td style="padding: 12px 10px;">
+                                    <span style="background-color: #e2e3e5; padding: 4px 8px; border-radius: 4px; font-size: 14px;">{{ obj['stav'] }}</span>
+                                </td>
+                                <td style="padding: 12px 10px; text-align: right; font-weight: bold; color: #00adb5;">{{ obj['celkova_cena'] }} Kč</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: #6c757d; margin: 0;">Zatím jsi nevytvořil žádné objednávky.</p>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <!-- NEPŘIHLÁŠENÝ UŽIVATEL (Přihlášení / Registrace) -->
+        <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+            
+            <!-- Formulář pro Přihlášení -->
+            <div style="flex: 1; min-width: 300px; background-color: white; padding: 25px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <h2>Přihlášení</h2>
+                <form action="{{ url_for('prihlaseni') }}" method="POST">
+                    <div style="margin-bottom: 15px;">
+                        <label for="login_email" style="display: block; font-weight: bold; margin-bottom: 5px;">E-mail:</label>
+                        <input type="email" id="login_email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label for="login_heslo" style="display: block; font-weight: bold; margin-bottom: 5px;">Heslo:</label>
+                        <input type="password" id="login_heslo" name="heslo" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <button type="submit" class="btn-koupit" style="font-size: 16px;">Přihlásit se</button>
+                </form>
+            </div>
+
+            <!-- Formulář pro Registraci -->
+            <div style="flex: 1; min-width: 300px; background-color: white; padding: 25px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <h2>Nová registrace</h2>
+                <form action="{{ url_for('registrace') }}" method="POST">
+                    <div style="margin-bottom: 15px;">
+                        <label for="reg_jmeno" style="display: block; font-weight: bold; margin-bottom: 5px;">Jméno a příjmení:</label>
+                        <input type="text" id="reg_jmeno" name="jmeno" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="reg_email" style="display: block; font-weight: bold; margin-bottom: 5px;">E-mail:</label>
+                        <input type="email" id="reg_email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label for="reg_heslo" style="display: block; font-weight: bold; margin-bottom: 5px;">Heslo:</label>
+                        <input type="password" id="reg_heslo" name="heslo" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <button type="submit" class="btn-koupit" style="font-size: 16px; background-color: #2c3e50;">Vytvořit účet</button>
+                </form>
+            </div>
+
+        </div>
+    {% endif %}
 {% endblock %}
