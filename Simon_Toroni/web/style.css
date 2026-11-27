@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Boční navigace vlevo */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 100%;
+  background: #222;
+  text-align: center;
+}
+.sidebar a {
+  display: block;
+  padding: 16px 0;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+}
+.sidebar a i {
+  font-size: 36px;
+}
+.sidebar a:hover,
+.sidebar a.aktivni {
+  background: #000;
+}
+
+/* Obsah stránky – odsazený o šířku navigace */
+#main {
+  margin-left: 120px;
+  padding: 24px;
+}
+
+/* Horní navigace pro mobily */
+.topbar {
+  display: none;
+}
+
+/* Na malých obrazovkách skrýt boční navigaci a ukázat horní */
+@media only screen and (max-width: 600px) {
+  .sidebar { display: none; }
+  #main { margin-left: 0; padding-top: 60px; }
+  .topbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #222;
+  }
+  .topbar a {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+  }
+}
