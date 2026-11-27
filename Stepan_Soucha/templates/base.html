@@ -2,20 +2,33 @@
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
-    <title>TCG Sběratelský E-shop</title>
-    <!-- Napojení CSS souboru -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maturitní E-shop s kartami</title>
+    <!-- Propojení s novým CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav>
-        <a href="/">Hlavní stránka</a>
-        <a href="/katalog">Katalog karet</a>
-        <a href="/kosik">Košík</a>
-        <a href="/profil">Profil</a>
-    </nav>
-    
-    <main>
-        {% block content %}{% endblock %}
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="{{ url_for('index') }}">PokeShop</a>
+            </div>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Domů</a></li>
+                <li><a href="{{ url_for('katalog') }}">Katalog</a></li>
+                <li><a href="{{ url_for('kosik') }}">Košík</a></li>
+                <li><a href="{{ url_for('profil') }}">Profil</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
     </main>
+
+    <footer>
+        <p>&copy; 2026 Maturitní projekt — PokéShop</p>
+    </footer>
 </body>
 </html>

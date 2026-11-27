@@ -3,24 +3,26 @@ import sqlite3
 conn = sqlite3.connect('database/eshop.db')
 cursor = conn.cursor()
 
-# 1. Vytvoření kategorie
-cursor.execute("INSERT INTO kategorie (nazev) VALUES ('Pokémon Karty')")
-id_kategorie = cursor.lastrowid # Získáme ID nově vytvořené kategorie pro použití u produktů
+# Promazání starých produktů
+cursor.execute('DELETE FROM produkt')
 
-# 2. Vložení karet s využitím PokéAPI obrázků
-# Pořadí hodnot: nazev, id_kategorie, cena, kusu_skladem, popis, obrazek_url
+# Reálné karty s přímými odkazy na obrázky a ID kategorie (1)
 karty = [
-    ('Charizard', id_kategorie, 2500, 5, 'Holo Rare karta z edice Base Set', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png'),
-    ('Pikachu', id_kategorie, 350, 12, 'Bleskový Pokémon, Promo edice', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png'),
-    ('Gengar', id_kategorie, 800, 2, 'Temný Pokémon, skvělý do balíčku', 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png')
+    ('Charizard Base Set', 'Legendární ohnivý Pokémon z první generace.', 4500, 'https://images.pokemontcg.io/base1/4_hires.png', 1),
+    ('Pikachu Secret Rare', 'Zlatý zářivý Pikachu z edice Crown Zenith.', 1200, 'https://images.pokemontcg.io/swsh12pt5/160_hires.png', 1),
+    ('Gengar VMAX Alt Art', 'Exkluzivní alternovaný art duchového Pokémona ze Fusion Strike.', 6800, 'https://images.pokemontcg.io/swsh8/157_hires.png', 1),
+    ('Mewtwo GX', 'Vzácná karta Mewtwo s holografickým efektem.', 2900, 'https://images.pokemontcg.io/sm35/78_hires.png', 1),
+    ('Umbreon VMAX Alt Art', 'Ikonický "Moonbreon" ze série Evolving Skies.', 15000, 'https://images.pokemontcg.io/swsh7/215_hires.png', 1),
+    ('Rayquaza VMAX Alt Art', 'Dračák Rayquaza v plné parádě ze série Evolving Skies.', 9500, 'https://images.pokemontcg.io/swsh7/218_hires.png', 1)
 ]
 
-cursor.executemany('''
-    INSERT INTO produkt (nazev, id_kategorie, cena, kusu_skladem, popis, obrazek_url)
-    VALUES (?, ?, ?, ?, ?, ?)
-''', karty)
+for nazev, popis, cena, obrazek, id_kategorie in karty:
+    cursor.execute('''
+        INSERT INTO produkt (nazev, popis, cena, obrazek, id_kategorie)
+        VALUES (?, ?, ?, ?, ?)
+    ''', (nazev, popis, cena, obrazek, id_kategorie))
 
 conn.commit()
 conn.close()
 
-print("Kategorie i karty byly úspěšně přidány do databáze!")
+print("Karty s obrázky byly úspěšně zapsány do databáze!")

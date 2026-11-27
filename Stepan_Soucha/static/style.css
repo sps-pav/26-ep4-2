@@ -1,107 +1,256 @@
-/* Základní nastavení celé stránky */
-body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f8f9fa; /* Velmi světle šedé pozadí */
-    color: #212529; /* Tmavě šedý text (lépe se čte než čistě černá) */
+/* Import moderního fontu Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #334155;
+    --primary: #00f2fe;
+    --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    --accent-red: #ff4b5c;
+    --accent-gold: #fbbf24;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    --glow-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+}
+
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Moderní navigační lišta */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigace a Hlavička */
+header {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
 nav {
-    background-color: #2c3e50; /* Elegantní tmavě modro-šedá */
-    padding: 15px 30px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+}
+
+.logo a {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-light);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
-    color: #ffffff;
+    color: var(--text-muted);
     text-decoration: none;
-    margin-right: 25px;
-    font-weight: 500;
-    font-size: 16px;
-    transition: color 0.3s ease;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s ease;
 }
 
-/* Změna barvy, když na odkaz najedeš myší */
 nav a:hover {
-    color: #00adb5; /* Moderní tyrkysový akcent */
+    color: var(--primary);
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
 }
 
-/* Hlavní kontejner pro obsah */
-main {
-    padding: 40px;
+/* Hlavní kontejner */
+main, container, .container {
     max-width: 1200px;
-    margin: 0 auto; /* Vystředění stránky na širokých monitorech */
+    margin: 40px auto;
+    padding: 0 24px;
+    flex: 1;
 }
 
-/* Nadpisy */
+h1, h2, h3 {
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
 h1 {
-    color: #2c3e50;
-    border-bottom: 2px solid #dee2e6;
-    padding-bottom: 10px;
-    margin-bottom: 30px;
+    font-size: 32px;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* Kontejner pro všechny karty */
-.katalog-grid {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
+/* Mřížka s kartami (Katalog) */
+.katalog-grid, .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 30px;
 }
 
-/* Vzhled jedné konkrétní karty */
-.karta {
-    background-color: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
+/* Karta produktu */
+.karta, .card, .product-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
     padding: 20px;
-    width: 220px;
-    text-align: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
 }
 
-/* Efekt při najetí myší na kartu */
 .karta:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--glow-shadow);
 }
 
 .karta img {
-    width: 150px;
-    height: 150px;
+    width: 100%;
+    height: 280px;
     object-fit: contain;
+    border-radius: 8px;
     margin-bottom: 15px;
+    transition: transform 0.3s ease;
 }
 
-.karta h2 {
-    font-size: 20px;
-    margin: 0 0 10px 0;
-    color: #2c3e50;
-    border: none;
-    padding: 0;
+.karta:hover img {
+    transform: scale(1.04);
 }
 
 .karta h3 {
-    color: #00adb5;
-    font-size: 22px;
-    margin: 15px 0;
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 8px;
 }
 
-/* Tlačítko pro nákup */
-.btn-koupit {
-    background-color: #00adb5;
-    color: white;
+.cena {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+}
+
+/* Tlačítka */
+button, .btn-koupit, .btn {
+    background: var(--primary-gradient);
+    color: #090d16;
     border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
     cursor: pointer;
-    font-weight: bold;
+    transition: all 0.2s ease;
     width: 100%;
-    transition: background-color 0.2s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
 }
 
-.btn-koupit:hover {
-    background-color: #00939b;
+button:hover, .btn-koupit:hover {
+    opacity: 0.92;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+    transform: scale(1.01);
+}
+
+.btn-danger {
+    background: var(--accent-red);
+    color: white;
+}
+
+.btn-danger:hover {
+    box-shadow: 0 0 15px rgba(255, 75, 92, 0.4);
+}
+
+/* Tabulky (Košík, Profil) */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg-card);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    margin-bottom: 25px;
+}
+
+th {
+    background-color: rgba(15, 23, 42, 0.6);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-light);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Formuláře */
+input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+    margin-top: 6px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.2);
+}
+
+label {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--text-muted);
+    font-size: 14px;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
 }

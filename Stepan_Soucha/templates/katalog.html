@@ -2,18 +2,21 @@
 
 {% block content %}
     <h1>Katalog karet</h1>
-    
+
     <div class="katalog-grid">
         {% for karta in karty %}
             <div class="karta">
-                <img src="{{ karta['obrazek_url'] }}" alt="{{ karta['nazev'] }}">
-                <h2>{{ karta['nazev'] }}</h2>
-                <p><em>{{ karta['popis'] }}</em></p>
-                <h3>{{ karta['cena'] }} Kč</h3>
-                <p><small>Skladem: {{ karta['kusu_skladem'] }} ks</small></p>
+                {% if karta['obrazek'] %}
+                    <img src="{{ karta['obrazek'] }}" alt="{{ karta['nazev'] }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/250x350?text=Pokemon+Card" alt="Karta">
+                {% endif %}
                 
-                <form action="{{ url_for('pridat_do_kosiku', id_produktu=karta['id']) }}" method="POST" style="margin: 0;">
-                    <button type="submit" class="btn-koupit">Přidat do košíku</button>
+                <h3>{{ karta['nazev'] }}</h3>
+                <div class="cena">{{ karta['cena'] }} Kč</div>
+                
+                <form action="{{ url_for('pridat_do_kosiku', id_produktu=karta['id']) }}" method="POST">
+                    <button type="submit" class="btn-koupit">Do košíku</button>
                 </form>
             </div>
         {% endfor %}
