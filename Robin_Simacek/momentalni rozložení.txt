@@ -1,0 +1,12 @@
+CechDobrodruhu/
+│
+├── index.php
+├── obchod.php
+│
+├── css/
+│   └── style.css
+│
+├── images/
+│
+└── database/
+    └── obchod.sqlite
