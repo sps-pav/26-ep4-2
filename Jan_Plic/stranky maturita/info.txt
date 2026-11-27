@@ -1,0 +1,16 @@
+stranky maturita/
+│
+├── index.html
+│
+├── woman.html
+│
+├── man.html
+│
+├── accessories.html
+│
+├── designer.html
+│
+├── css/
+│   └── style.css
+│
+└── images/
