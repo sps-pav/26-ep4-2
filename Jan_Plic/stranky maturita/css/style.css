@@ -463,3 +463,360 @@ footer p {
         font-size: 32px;
     }
 }
+
+/* ================================= */
+/* STRÁNKA DÁMSKÉ MÓDY */
+/* ================================= */
+
+/* Úvodní obrázek */
+
+.woman-hero {
+    min-height: 430px;
+
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.woman-hero-content {
+    padding: 30px;
+}
+
+.woman-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.woman-hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* Kategorie dámského oblečení */
+
+.woman-categories {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.woman-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.woman-category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.woman-category:hover {
+    transform: translateY(-7px);
+}
+
+.woman-category img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.woman-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    margin: 22px 0 15px;
+}
+
+.woman-category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.woman-category a:hover {
+    color: var(--dark-wine);
+}
+
+
+/* Odkaz na hlavní stránku v patičce */
+
+.footer-home {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border: 1px solid var(--beige);
+    padding: 12px 25px;
+    margin: 15px 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-home:hover {
+    background: var(--dark-wine);
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 800px) {
+
+    .woman-hero {
+        min-height: 350px;
+    }
+
+    .woman-hero h1 {
+        font-size: 40px;
+    }
+
+    .woman-category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .woman-category {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+/* ================================= */
+/* STRÁNKA PÁNSKÉ MÓDY */
+/* ================================= */
+
+/* Úvodní obrázek */
+
+.man-hero {
+    min-height: 430px;
+
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1800")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.man-hero-content {
+    padding: 30px;
+}
+
+.man-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.man-hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* Kategorie pánského oblečení */
+
+.man-categories {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.man-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.man-category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.man-category:hover {
+    transform: translateY(-7px);
+}
+
+.man-category img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.man-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    margin: 22px 0 15px;
+}
+
+.man-category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.man-category a:hover {
+    color: var(--dark-wine);
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 800px) {
+
+    .man-hero {
+        min-height: 350px;
+    }
+
+    .man-hero h1 {
+        font-size: 40px;
+    }
+
+    .man-category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .man-category {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+/* ================================= */
+/* STRÁNKA DOPLŇKŮ */
+/* ================================= */
+
+/* Úvodní obrázek */
+
+.accessories-hero {
+    min-height: 430px;
+
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1800")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.accessories-hero-content {
+    padding: 30px;
+}
+
+.accessories-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.accessories-hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* Kategorie doplňků */
+
+.accessories-categories {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.accessories-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.accessories-category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.accessories-category:hover {
+    transform: translateY(-7px);
+}
+
+.accessories-category img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.accessories-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    margin: 22px 0 15px;
+}
+
+.accessories-category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.accessories-category a:hover {
+    color: var(--dark-wine);
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 800px) {
+
+    .accessories-hero {
+        min-height: 350px;
+    }
+
+    .accessories-hero h1 {
+        font-size: 40px;
+    }
+
+    .accessories-category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .accessories-category {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
