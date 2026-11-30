@@ -1,0 +1,22 @@
+CREATE TABLE zakaznici (
+    id_zakaznika INT PRIMARY KEY AUTO_INCREMENT,
+    jmeno VARCHAR(80) NOT NULL,
+    prijmeni VARCHAR(80) NOT NULL,
+    email VARCHAR(150) NOT NULL
+);
+
+CREATE TABLE zavody (
+    id_zavodu INT PRIMARY KEY AUTO_INCREMENT,
+    nazev VARCHAR(120) NOT NULL,
+    datum VARCHAR(80) NOT NULL,
+    cena DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE objednavky (
+    id_objednavky INT PRIMARY KEY AUTO_INCREMENT,
+    id_zakaznika INT NOT NULL,
+    id_zavodu INT NOT NULL,
+    pocet_listku INT NOT NULL,
+    FOREIGN KEY (id_zakaznika) REFERENCES zakaznici(id_zakaznika),
+    FOREIGN KEY (id_zavodu) REFERENCES zavody(id_zavodu)
+);
