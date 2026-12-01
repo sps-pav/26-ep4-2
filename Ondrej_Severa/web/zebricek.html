@@ -1,1 +1,61 @@
+<!DOCTYPE html> <!-- deklarace HTML5 -->
+<html lang="cs"> <!-- jazyk čeština -->
+<head>
+    <meta charset="UTF-8"> <!-- kódování UTF-8 -->
+    <title>Zlatý retrívr a kachny - Žebříček</title> <!-- titulek záložky -->
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; background-color: #f4f8f2; color: #222; } /* styl stránky */
+        nav { background-color: #2e5a36; padding: 12px; border-radius: 8px; margin-bottom: 25px; } /* lišta navigace */
+        nav a { color: white; text-decoration: none; margin-right: 18px; font-weight: bold; } /* odkazy v navigaci */
+        nav a:hover { text-decoration: underline; } /* podtržení odkazu */
+        .box { background: white; padding: 20px; border-radius: 8px; border: 1px solid #d5e0d2; } /* bílý box */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; } /* tabulka přes celou šířku */
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; } /* ohraničení a odsazení buněk */
+        th { background-color: #e6efe3; } /* podbarvení hlavičky tabulky */
+    </style>
+</head>
+<body>
+    <nav> <!-- navigace mezi stránkami -->
+        <a href="index.html">Úvod</a>
+        <a href="pravidla.html">Pravidla hry</a>
+        <a href="zebricek.html">Žebříček</a>
+        <a href="o-projektu.html">O projektu</a>
+    </nav>
 
+    <div class="box"> <!-- obsah stránky se žebříčkem -->
+        <h1>Žebříček hráčů (Scoreboard)</h1> <!-- nadpis -->
+        <p>Ukázková tabulka nejlepších výsledků (v další fázi se bude načítat přímo z databáze).</p> <!-- popis stavu bez DB -->
+
+        <table> <!-- tabulka s ukázkovými daty -->
+            <thead> <!-- hlavička tabulky -->
+                <tr>
+                    <th>Pořadí</th> <!-- 1. sloupec -->
+                    <th>Jméno hráče</th> <!-- 2. sloupec -->
+                    <th>Skóre</th> <!-- 3. sloupec -->
+                    <th>Chyceno kachen</th> <!-- 4. sloupec -->
+                </tr>
+            </thead>
+            <tbody> <!-- tělo tabulky s ukázkovými řádky -->
+                <tr>
+                    <td>1.</td>
+                    <td>Ondra</td>
+                    <td>240</td>
+                    <td>24</td>
+                </tr>
+                <tr>
+                    <td>2.</td>
+                    <td>Karel</td>
+                    <td>180</td>
+                    <td>18</td>
+                </tr>
+                <tr>
+                    <td>3.</td>
+                    <td>Pepa</td>
+                    <td>120</td>
+                    <td>12</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
