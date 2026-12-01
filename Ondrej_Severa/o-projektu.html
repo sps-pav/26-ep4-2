@@ -1,0 +1,35 @@
+<!DOCTYPE html> <!-- deklarace HTML5 -->
+<html lang="cs"> <!-- jazyk čeština -->
+<head>
+    <meta charset="UTF-8"> <!-- kódování UTF-8 -->
+    <title>Zlatý retrívr a kachny - O projektu</title> <!-- titulek záložky -->
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; background-color: #f4f8f2; color: #222; } /* styl stránky */
+        nav { background-color: #2e5a36; padding: 12px; border-radius: 8px; margin-bottom: 25px; } /* lišta navigace */
+        nav a { color: white; text-decoration: none; margin-right: 18px; font-weight: bold; } /* odkazy v navigaci */
+        nav a:hover { text-decoration: underline; } /* podtržení odkazu */
+        .box { background: white; padding: 20px; border-radius: 8px; border: 1px solid #d5e0d2; } /* rámeček obsahu */
+    </style>
+</head>
+<body>
+    <nav> <!-- navigace mezi stránkami -->
+        <a href="index.html">Úvod</a>
+        <a href="pravidla.html">Pravidla hry</a>
+        <a href="zebricek.html">Žebříček</a>
+        <a href="o-projektu.html">O projektu</a>
+    </nav>
+
+    <div class="box"> <!-- obsah stránky o projektu -->
+        <h1>O projektu</h1> <!-- nadpis -->
+        <p><strong>Autor:</strong> Ondřej Severa</p> <!-- autor projektu -->
+        <p><strong>Použité technologie:</strong> Python (Pygame), HTML/CSS, SQLite databáze.</p> <!-- použité nástroje -->
+        <p><strong>Části projektu:</strong></p> <!-- nadpis seznamu složek -->
+        <ul> <!-- přehled složek v projektu -->
+            <li><code>main.py</code> a <code>hra/</code> – desktopová hra v Pygame.</li>
+            <li><code>web/</code> – webové rozhraní projektu.</li>
+            <li><code>database/</code> – ER diagram a SQL schéma tabulek (<code>schema.sql</code>).</li>
+            <li><code>docs/</code> – návrh projektu a datové toky.</li>
+        </ul>
+    </div>
+</body>
+</html>
