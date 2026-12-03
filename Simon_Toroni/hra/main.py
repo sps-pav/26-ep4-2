@@ -1,44 +1,87 @@
+import os
 import pygame
 
 pygame.init()
+
+# Vytvoření okna
 screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Lovec mincí")
+pygame.display.set_caption("COIN HUNT")
+
 clock = pygame.time.Clock()
+
+# Font
 font = pygame.font.SysFont("arial", 40)
 
-# tlačítka v menu
-tlacitko_hrat = pygame.Rect(300, 200, 200, 70)
-tlacitko_konec = pygame.Rect(300, 320, 200, 70)
+# Barvy
+bila = (255, 255, 255)
+cerna = (0, 0, 0)
+modra = (60, 120, 200)
+cervena = (200, 60, 60)
 
+# Načtení loga hry
+logo = pygame.image.load(__file__.replace("main.py", "logo.png"))
+
+# Výpočet nových rozměrů při zachování poměru stran
+sirka = 400
+vyska = int(logo.get_height() * (sirka / logo.get_width()))
+
+# Změna velikosti loga
+logo = pygame.transform.scale(logo, (sirka, vyska))
+
+# Tlačítka
+tlacitko_play = pygame.Rect(300, 320, 200, 70)
+tlacitko_quit = pygame.Rect(300, 420, 200, 70)
+
+# Stav hry
 stav = "menu"
 running = True
 
 while running:
+
+    # Zpracování událostí
     for event in pygame.event.get():
+
         if event.type == pygame.QUIT:
             running = False
 
-        # kliknutí v menu
-        if event.type == pygame.MOUSEBUTTONDOWN and stav == "menu":
-            if tlacitko_hrat.collidepoint(event.pos):
-                stav = "hra"
-            if tlacitko_konec.collidepoint(event.pos):
-                # DOPLŇ 2: ukonči smyčku
-                running = False
+        # Kliknutí myší
+        if event.type == pygame.MOUSEBUTTONDOWN:
 
-    # kreslení
+            if stav == "menu":
+
+                # Tlačítko PLAY
+                if tlacitko_play.collidepoint(event.pos):
+                    running = False
+
+                # Tlačítko QUIT
+                if tlacitko_quit.collidepoint(event.pos):
+                    running = False
+
+    # MENU
     if stav == "menu":
-        screen.fill((30, 30, 60))
-        pygame.draw.rect(screen, (70, 130, 180), tlacitko_hrat)
-        text = font.render("Hrát", True, (255, 255, 255))
-        screen.blit(text, (tlacitko_hrat.x + 60, tlacitko_hrat.y + 12))
 
-        # DOPLŇ 3: nakresli tlačítko Konec a jeho text (stejně jako Hrát)
+        # Pozadí
+        screen.fill(bila)
 
-    elif stav == "hra":
-        screen.fill((20, 100, 40))   # zatím jen zelená plocha
+        # Logo hry
+        screen.blit(logo, (200, 150))
 
+        # Tlačítko PLAY
+        pygame.draw.rect(screen, cerna, tlacitko_play)
+
+        text_play = font.render("PLAY", True, bila)
+        screen.blit(text_play, (350, 330))
+
+        # Tlačítko QUIT
+        pygame.draw.rect(screen, cervena, tlacitko_quit)
+
+        text_quit = font.render("QUIT", True, bila)
+        screen.blit(text_quit, (350, 430))
+
+    # Aktualizace obrazovky
     pygame.display.flip()
+
     clock.tick(60)
 
+# Ukončení pygame
 pygame.quit()
