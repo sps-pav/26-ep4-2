@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DUNNO – Kategorie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="logo" href="index.html">DU<span>NNO</span></a>
+    </div>
+  </header>
+
+  <main>
+    <a class="back" href="index.html">← Všechny kategorie</a>
+    <h1 id="nadpis"></h1>
+    <p class="sub" id="pocet-produktu"></p>
+
+    <div class="tools">
+      <input id="hledat" type="search" placeholder="Hledat podle názvu nebo značky…">
+      <select id="razeni">
+        <option value="name">Podle názvu (A–Z)</option>
+        <option value="price_asc">Od nejlevnějšího</option>
+        <option value="price_desc">Od nejdražšího</option>
+      </select>
+    </div>
+
+    <div class="grid" id="seznam-produktu"></div>
+    <button class="more" id="nacist-dalsi" hidden>Načíst další produkty</button>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    const parametryUrl = new URLSearchParams(location.search);
+    const vybranaKategorie = parametryUrl.get("cat") || "";
+    const LIMIT = 24;
+
+    let posun = 0;
+    let casovacHledani = null;
+
+    // Nastavení nadpisu stránky
+    const nazevKategorie = KATEGORIE[vybranaKategorie] || "Všechny komponenty";
+    document.getElementById("nadpis").textContent = nazevKategorie;
+    document.title = `DUNNO – ${nazevKategorie}`;
+
+    async function nactiProdukty(resetovat = false) {
+      const mrizka = document.getElementById("seznam-produktu");
+      const tlacitkoDalsi = document.getElementById("nacist-dalsi");
+      const hledanyText = document.getElementById("hledat").value;
+      const zpusobRazeni = document.getElementById("razeni").value;
+
+      if (resetovat) {
+        posun = 0;
+        mrizka.innerHTML = "";
+      }
+
+      const url = `/api/products?cat=${encodeURIComponent(vybranaKategorie)}&q=${encodeURIComponent(hledanyText)}&sort=${zpusobRazeni}&limit=${LIMIT}&offset=${posun}`;
+      const odpoved = await fetch(url);
+      const data = await odpoved.json();
+
+      const kartyHtml = data.items.map(produkt => {
+        const parametryText = Object.entries(produkt.specs)
+          .map(([klic, hodnota]) => `${bezpecnyText(klic)}: ${bezpecnyText(hodnota)}`)
+          .join(" · ");
+
+        const dostupnost = produkt.stock > 0
+          ? `Skladem (${produkt.stock} ks)`
+          : "Není skladem";
+
+        return `
+          <div class="card">
+            <div class="thumb">${ikonaKategorie(produkt.category)}</div>
+            <div class="info">
+              <div class="cat">${bezpecnyText(produkt.brand)}</div>
+              <div class="name">${bezpecnyText(produkt.name)}</div>
+              <p class="specs">${parametryText}</p>
+              <div class="price">${formatujCenu(produkt.price_czk)}</div>
+              <div class="specs">${dostupnost}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      mrizka.insertAdjacentHTML("beforeend", kartyHtml);
+      posun += data.items.length;
+
+      document.getElementById("pocet-produktu").textContent = `Nalezeno ${data.total} produktů`;
+      tlacitkoDalsi.hidden = posun >= data.total;
+    }
+
+    // Ovládací prvky
+    document.getElementById("nacist-dalsi").onclick = () => nactiProdukty(false);
+    document.getElementById("razeni").onchange = () => nactiProdukty(true);
+    document.getElementById("hledat").oninput = () => {
+      clearTimeout(casovacHledani);
+      casovacHledani = setTimeout(() => nactiProdukty(true), 250);
+    };
+
+    // První načtení po otevření stránky
+    nactiProdukty(true);
+  </script>
+</body>
+</html>

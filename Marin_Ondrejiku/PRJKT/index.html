@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DUNNO – Počítačové komponenty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="logo" href="index.html">DU<span>NNO</span></a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Počítačové komponenty</h1>
+    <p class="sub">Vyberte si kategorii a prohlédněte si dostupné komponenty.</p>
+    <div class="grid" id="seznam-kategorii"></div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    async function nactiKategorie() {
+      const odpoved = await fetch("/api/categories");
+      const data = await odpoved.json();
+
+      // Převedeme pole na slovník { kategorie: pocet }
+      const pocty = {};
+      for (const polozka of data) {
+        pocty[polozka.category] = polozka.pocet;
+      }
+
+      const mrizka = document.getElementById("seznam-kategorii");
+      mrizka.innerHTML = Object.keys(KATEGORIE).map(kod => {
+        const pocet = pocty[kod] || 0;
+        return `
+          <a class="card" href="category.html?cat=${kod}">
+            <div class="thumb">${ikonaKategorie(kod)}</div>
+            <div class="info">
+              <div class="name">${KATEGORIE[kod]}</div>
+              <div class="cat">${pocet} produktů</div>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    nactiKategorie();
+  </script>
+</body>
+</html>
