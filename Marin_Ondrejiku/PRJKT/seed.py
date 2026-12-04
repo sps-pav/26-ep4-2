@@ -1,4 +1,4 @@
-"""Vytvoří databázi shop.db se vzorovými PC komponentami v češtině."""
+
 import json
 import os
 import random
@@ -21,7 +21,7 @@ def pridej(kategorie, znacka, nazev, cena, parametry):
     ))
 
 
-# Procesory (CPU)
+
 cpu_data = [
     ("AMD", "Ryzen 5 5600", 6, 12, "AM4", 4.4, 3290),
     ("AMD", "Ryzen 7 5700X", 8, 16, "AM4", 4.6, 4190),
@@ -51,7 +51,7 @@ for znacka, model, jadra, vlakna, patice, takt, cena in cpu_data:
         "Max. takt": f"{takt} GHz",
     })
 
-# Grafické karty (GPU)
+
 gpu_cipy = [
     ("RTX 4060", 8, 115, 8490), ("RTX 4060 Ti", 8, 160, 11490), ("RTX 4070", 12, 200, 14990),
     ("RTX 4070 Super", 12, 220, 16990), ("RTX 4070 Ti Super", 16, 285, 24490),
@@ -67,7 +67,7 @@ for cip, vram, spotreba, cena in gpu_cipy:
             "Délka": f"{random.choice([267, 285, 305, 320])} mm",
         })
 
-# Operační paměti (RAM)
+
 for typ, frekvence in [("DDR4", [3200, 3600]), ("DDR5", [5600, 6000, 6400])]:
     for kapacita in (16, 32, 64):
         for znacka in ("Corsair", "Kingston", "G.Skill", "Crucial"):
@@ -79,7 +79,7 @@ for typ, frekvence in [("DDR4", [3200, 3600]), ("DDR5", [5600, 6000, 6400])]:
                     "Rychlost": f"{mhz} MT/s",
                 })
 
-# SSD disky
+
 for znacka in ("Samsung", "WD", "Kingston", "Crucial", "Lexar"):
     for kapacita in (500, 1000, 2000, 4000):
         for gen, nasobic, cteni in (("Gen3", 1.0, 3500), ("Gen4", 1.25, 7000)):
@@ -91,7 +91,7 @@ for znacka in ("Samsung", "WD", "Kingston", "Crucial", "Lexar"):
                 "Čtení": f"{cteni} MB/s",
             })
 
-# Základní desky
+
 desky_data = [
     ("AM4", [("B550", 2400)]),
     ("AM5", [("B650", 3900), ("X670E", 8900)]),
@@ -107,7 +107,7 @@ for patice, cipsety in desky_data:
                     "Formát": format_desky,
                 })
 
-# Napájecí zdroje (PSU)
+
 for znacka in ("Corsair", "Seasonic", "be quiet!", "MSI", "Cooler Master"):
     for vykon in (550, 650, 750, 850, 1000):
         for certifikace, nasobic in (("Bronze", 1.0), ("Gold", 1.35)):
@@ -117,7 +117,7 @@ for znacka in ("Corsair", "Seasonic", "be quiet!", "MSI", "Cooler Master"):
                 "Účinnost": f"80+ {certifikace}",
             })
 
-# Počítačové skříně
+
 skrine_data = [
     ("NZXT", "H5 Flow", 2290), ("NZXT", "H7 Flow", 3290), ("Fractal Design", "Pop Air", 2490),
     ("Fractal Design", "North", 3990), ("Fractal Design", "Meshify 2", 4490),
@@ -133,7 +133,7 @@ for znacka, model, cena in skrine_data:
         "Max. délka GPU": f"{random.choice([360, 380, 420])} mm",
     })
 
-# Chladiče CPU
+
 chladice_data = [
     ("Vzduchový chladič", "120 mm", 1100),
     ("Dvouvěžový chladič", "140 mm", 1900),
@@ -149,7 +149,7 @@ for znacka in ("Noctua", "be quiet!", "DeepCool", "Arctic", "Cooler Master", "Co
             "Patice": "AM4, AM5, LGA1700",
         })
 
-# Uložení do SQLite
+
 if os.path.exists("shop.db"):
     os.remove("shop.db")
 
