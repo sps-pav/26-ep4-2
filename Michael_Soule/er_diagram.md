@@ -1,8 +1,3 @@
-# ER diagram a vztahy v databázi – AutoBar
-
-Databáze je navržena v 3. normální formě (3NF) a obsahuje celkem **8 tabulek**. Nákupní košík se v databázi neukládá – je řešen v uživatelské `session` na straně serveru a do databáze se zapisuje až závazná objednávka/rezervace.
-
-
 
 ## Tabulka vztahů
 
