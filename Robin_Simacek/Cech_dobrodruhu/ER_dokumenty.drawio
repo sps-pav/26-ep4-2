@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="simple-six-table-db" name="ER diagram">
+    <mxGraphModel dx="1172" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="uzivatele&lt;hr/&gt;PK | id_uzivatele INTEGER&lt;br/&gt;   | jmeno TEXT NOT NULL&lt;br/&gt;   | email TEXT UNIQUE NOT NULL&lt;br/&gt;   | heslo_hash TEXT NOT NULL" vertex="1">
+          <mxGeometry height="175" width="290" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="k" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="kategorie&lt;hr/&gt;PK | id_kategorie INTEGER&lt;br/&gt;   | nazev TEXT UNIQUE NOT NULL&lt;br/&gt;   | popis TEXT NULL" vertex="1">
+          <mxGeometry height="155" width="290" x="390" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="produkty&lt;hr/&gt;PK | id_produktu INTEGER&lt;br/&gt;FK | id_kategorie INTEGER NOT NULL&lt;br/&gt;   | nazev TEXT NOT NULL&lt;br/&gt;   | popis TEXT NULL&lt;br/&gt;   | cena INTEGER NOT NULL CHECK (cena &amp;gt;= 0)&lt;br/&gt;   | obrazek TEXT NULL&lt;br/&gt;   | pocet_skladem INTEGER NOT NULL DEFAULT 0 CHECK (pocet_skladem &amp;gt;= 0)" vertex="1">
+          <mxGeometry height="265" width="330" x="740" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="kosik&lt;hr/&gt;PK | id_kosiku INTEGER&lt;br/&gt;FK | id_uzivatele INTEGER NOT NULL&lt;br/&gt;FK | id_produktu INTEGER NOT NULL&lt;br/&gt;   | mnozstvi INTEGER NOT NULL DEFAULT 1 CHECK (mnozstvi &amp;gt; 0)&lt;br/&gt;   | UNIQUE (id_uzivatele, id_produktu)" vertex="1">
+          <mxGeometry height="215" width="310" x="40" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="o" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="objednavky&lt;hr/&gt;PK | id_objednavky INTEGER&lt;br/&gt;FK | id_uzivatele INTEGER NOT NULL&lt;br/&gt;   | datum TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP&lt;br/&gt;   | celkova_cena INTEGER NOT NULL DEFAULT 0 CHECK (celkova_cena &amp;gt;= 0)&lt;br/&gt;   | stav TEXT NOT NULL DEFAULT 'nova' CHECK (stav IN (...))" vertex="1">
+          <mxGeometry height="235" width="310" x="390" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="po" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="polozky_objednavky&lt;hr/&gt;PK | id_polozky INTEGER&lt;br/&gt;FK | id_objednavky INTEGER NOT NULL&lt;br/&gt;FK | id_produktu INTEGER NOT NULL&lt;br/&gt;   | mnozstvi INTEGER NOT NULL CHECK (mnozstvi &amp;gt; 0)&lt;br/&gt;   | cena_v_dobe_objednavky INTEGER NOT NULL CHECK (cena_v_dobe_objednavky &amp;gt;= 0)" vertex="1">
+          <mxGeometry height="235" width="330" x="740" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c" value="1 : N">
+          <mxGeometry relative="1" x="0.0897" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="295" />
+              <mxPoint x="210" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c" value="1 : N">
+          <mxGeometry relative="1" x="0.071" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="300" />
+              <mxPoint x="240" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="p" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="o" value="M:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="o" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="po" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="po" value="1 : N">
+          <mxGeometry relative="1" x="-0.28" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="290" />
+              <mxPoint x="940" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
