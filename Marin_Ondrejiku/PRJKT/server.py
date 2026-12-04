@@ -1,4 +1,4 @@
-"""Jednoduchý webový server ve Flasku. Spuštění: python seed.py && python server.py"""
+
 import json
 import os
 import sqlite3
@@ -21,7 +21,7 @@ def pripoj_db():
     return conn
 
 
-# --- HTML, CSS a JS soubory ---
+
 @app.route("/")
 @app.route("/index.html")
 def hlavni_stranka():
@@ -36,7 +36,7 @@ def staticke_soubory(nazev_souboru):
     return jsonify({"chyba": "Soubor nenalezen"}), 404
 
 
-# --- API pro e-shop ---
+
 @app.route("/api/categories")
 def api_kategorie():
     with pripoj_db() as conn:
