@@ -1,0 +1,65 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="simple-six-table-db" name="ER diagram">
+    <mxGraphModel dx="1172" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="uzivatele&lt;hr/&gt;PK id_uzivatele&lt;br/&gt;jmeno&lt;br/&gt;email&lt;br/&gt;heslo_hash" vertex="1">
+          <mxGeometry height="150" width="240" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="k" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="kategorie&lt;hr/&gt;PK id_kategorie&lt;br/&gt;nazev&lt;br/&gt;popis" vertex="1">
+          <mxGeometry height="130" width="240" x="390" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="produkty&lt;hr/&gt;PK id_produktu&lt;br/&gt;FK id_kategorie&lt;br/&gt;nazev&lt;br/&gt;popis&lt;br/&gt;cena&lt;br/&gt;obrazek&lt;br/&gt;pocet_skladem" vertex="1">
+          <mxGeometry height="210" width="270" x="740" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="kosik&lt;hr/&gt;PK id_kosiku&lt;br/&gt;FK id_uzivatele&lt;br/&gt;FK id_produktu&lt;br/&gt;mnozstvi&lt;br/&gt;UNIQUE (id_uzivatele, id_produktu)" vertex="1">
+          <mxGeometry height="170" width="290" x="40" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="o" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="objednavky&lt;hr/&gt;PK id_objednavky&lt;br/&gt;FK id_uzivatele&lt;br/&gt;datum&lt;br/&gt;celkova_cena&lt;br/&gt;stav" vertex="1">
+          <mxGeometry height="170" width="260" x="390" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="po" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="polozky_objednavky&lt;hr/&gt;PK id_polozky&lt;br/&gt;FK id_objednavky&lt;br/&gt;FK id_produktu&lt;br/&gt;mnozstvi&lt;br/&gt;cena_v_dobe_objednavky" vertex="1">
+          <mxGeometry height="190" width="300" x="740" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c" value="1 : N">
+          <mxGeometry relative="1" x="0.0897" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="295" />
+              <mxPoint x="210" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c" value="1 : N">
+          <mxGeometry relative="1" x="0.071" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="300" />
+              <mxPoint x="240" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="p" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="o" value="M:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="o" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="po" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="po" value="1 : N">
+          <mxGeometry relative="1" x="-0.28" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="290" />
+              <mxPoint x="940" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
