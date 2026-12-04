@@ -1,0 +1,928 @@
+
+/* ZÁKLADNÍ NASTAVENÍ STRÁNKY */
+
+/* Odstranění výchozích okrajů */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Barvy používané na webu */
+:root {
+    --cream: #F5EFE6;
+    --wine: #722F42;
+    --dark-wine: #35262A;
+    --beige: #E6D8C7;
+    --white: #FFFFFF;
+}
+
+/* Základní vzhled stránky */
+body {
+    background: var(--cream);
+    color: var(--dark-wine);
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* HLAVIČKA A NAVIGAČNÍ MENU */
+
+/* HLAVIČKA A NAVIGAČNÍ MENU */
+
+.site-header {
+    background: var(--cream);
+    border-bottom: 1px solid var(--beige);
+    position: relative;
+    z-index: 100;
+}
+
+/* Horní řádek */
+
+.header-top {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    position: relative;
+}
+
+/* Logo */
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    letter-spacing: 5px;
+    color: var(--wine);
+    text-decoration: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Vyhledávání */
+
+.header-search a {
+    text-decoration: none;
+    color: var(--dark-wine);
+    font-size: 13px;
+}
+
+/* Uživatelské funkce */
+
+.header-actions {
+    display: flex;
+    gap: 25px;
+}
+
+.header-actions a {
+    text-decoration: none;
+    color: var(--dark-wine);
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.header-actions a:hover {
+    color: var(--wine);
+}
+
+/* Hlavní navigace */
+
+.main-nav {
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+}
+
+/* Jednotlivé položky menu */
+
+.nav-item {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.nav-item > a {
+    text-decoration: none;
+    color: var(--dark-wine);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.nav-item > a:hover {
+    color: var(--wine);
+}
+
+/* Rozbalovací menu */
+
+.mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    padding: 40px 16%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    border-top: 1px solid var(--beige);
+    border-bottom: 1px solid var(--beige);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.25s ease;
+}
+
+/* Zobrazení menu */
+
+.nav-item:hover .mega-menu,
+.nav-item:focus-within .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Sloupce menu */
+
+.menu-column {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* Nadpisy sloupců */
+
+.menu-column h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--wine);
+    margin-bottom: 10px;
+}
+
+/* Odkazy */
+
+.menu-column a {
+    text-decoration: none;
+    color: #85766D;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: 0.2s;
+}
+
+.menu-column a:hover {
+    color: var(--wine);
+    padding-left: 5px;
+}
+
+/* ÚVODNÍ ČÁST STRÁNKY */
+
+.hero {
+    min-height: 620px;
+
+    /* Obrázek na pozadí s tmavým překrytím */
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800")
+    center/cover;
+
+    /* Zarovnání textu na střed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+/* Obsah úvodní části */
+.hero-content {
+    padding: 30px;
+}
+
+/* Hlavní nadpis */
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 65px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+/* Text pod nadpisem */
+.hero p {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+
+/* VZHLED TLAČÍTEK */
+
+.button {
+    display: inline-block;
+    background: var(--wine);
+    color: white;
+    padding: 16px 38px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+/* Barva tlačítka při najetí myší */
+.button:hover {
+    background: var(--dark-wine);
+}
+
+
+/* KATEGORIE OBLEČENÍ */
+
+.categories {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+/* Nadpis kolekce */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 40px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+/* Popis kolekce */
+.section-description {
+    color: #85766D;
+    font-size: 13px;
+    margin-bottom: 45px;
+}
+
+/* Rozložení jednotlivých kategorií */
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Jedna karta kategorie */
+.category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+/* Efekt při najetí na kartu */
+.category:hover {
+    transform: translateY(-7px);
+}
+
+/* Obrázky kategorií */
+.category img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+}
+
+/* Nadpisy kategorií */
+.category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--wine);
+    margin: 22px 0 12px;
+}
+
+/* Odkazy na kolekce */
+.category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* SEKCE MÓDNÍHO NÁVRHÁŘE */
+
+.designer {
+    background: var(--dark-wine);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+/* Nadpis návrháře */
+.designer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #E6D8C7;
+    margin-bottom: 25px;
+}
+
+/* Popis návrhářského nástroje */
+.designer p {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #E5D9D4;
+}
+
+
+/* SEKCE O NÁS */
+
+.about {
+    padding: 90px 15%;
+    text-align: center;
+}
+
+/* Nadpis O nás */
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+/* Text o obchodě */
+.about p {
+    line-height: 2;
+    color: #766960;
+    font-size: 14px;
+}
+
+
+/* SPODNÍ ČÁST STRÁNKY */
+
+footer {
+    background: var(--wine);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+/* Logo v patičce */
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* Text v patičce */
+footer p {
+    font-size: 12px;
+    line-height: 2;
+    color: #F0E3E0;
+}
+
+
+/* ÚPRAVA STRÁNKY PRO MOBILNÍ ZAŘÍZENÍ */
+
+@media (max-width: 800px) {
+
+ 
+    /* Hlavička na mobilu */
+
+    .site-header {
+        padding: 0;
+    }
+
+    .header-top {
+        height: 85px;
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+
+    .header-search {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .header-actions a {
+        font-size: 10px;
+    }
+
+    .main-nav {
+        height: auto;
+        padding: 20px 10px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-item {
+        height: auto;
+    }
+
+    .mega-menu {
+        display: none;
+    }
+
+
+    /* Menší úvodní část */
+    .hero {
+        min-height: 480px;
+    }
+
+    /* Menší nadpis */
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    /* Kategorie pod sebou */
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        max-width: 450px;
+        margin: auto;
+        width: 100%;
+    }
+
+    /* Menší nadpisy */
+    .section-title {
+        font-size: 32px;
+    }
+
+    .designer h2 {
+        font-size: 32px;
+    }
+}
+
+/* ================================= */
+/* STRÁNKA DÁMSKÉ MÓDY */
+/* ================================= */
+
+/* Úvodní obrázek */
+
+.woman-hero {
+    min-height: 430px;
+
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.woman-hero-content {
+    padding: 30px;
+}
+
+.woman-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.woman-hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* Kategorie dámského oblečení */
+
+.woman-categories {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.woman-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.woman-category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.woman-category:hover {
+    transform: translateY(-7px);
+}
+
+.woman-category img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.woman-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    margin: 22px 0 15px;
+}
+
+.woman-category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.woman-category a:hover {
+    color: var(--dark-wine);
+}
+
+
+/* Odkaz na hlavní stránku v patičce */
+
+.footer-home {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border: 1px solid var(--beige);
+    padding: 12px 25px;
+    margin: 15px 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-home:hover {
+    background: var(--dark-wine);
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 800px) {
+
+    .woman-hero {
+        min-height: 350px;
+    }
+
+    .woman-hero h1 {
+        font-size: 40px;
+    }
+
+    .woman-category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .woman-category {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+/* ================================= */
+/* STRÁNKA PÁNSKÉ MÓDY */
+/* ================================= */
+
+/* Úvodní obrázek */
+
+.man-hero {
+    min-height: 430px;
+
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1800")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.man-hero-content {
+    padding: 30px;
+}
+
+.man-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.man-hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* Kategorie pánského oblečení */
+
+.man-categories {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.man-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.man-category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.man-category:hover {
+    transform: translateY(-7px);
+}
+
+.man-category img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.man-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    margin: 22px 0 15px;
+}
+
+.man-category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.man-category a:hover {
+    color: var(--dark-wine);
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 800px) {
+
+    .man-hero {
+        min-height: 350px;
+    }
+
+    .man-hero h1 {
+        font-size: 40px;
+    }
+
+    .man-category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .man-category {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+/* ================================= */
+/* STRÁNKA DOPLŇKŮ */
+/* ================================= */
+
+/* Úvodní obrázek */
+
+.accessories-hero {
+    min-height: 430px;
+
+    background:
+    linear-gradient(
+        rgba(30, 15, 20, 0.25),
+        rgba(30, 15, 20, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1800")
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.accessories-hero-content {
+    padding: 30px;
+}
+
+.accessories-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.accessories-hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* Kategorie doplňků */
+
+.accessories-categories {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.accessories-category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.accessories-category {
+    background: white;
+    padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.accessories-category:hover {
+    transform: translateY(-7px);
+}
+
+.accessories-category img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.accessories-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    margin: 22px 0 15px;
+}
+
+.accessories-category a {
+    text-decoration: none;
+    color: var(--wine);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.accessories-category a:hover {
+    color: var(--dark-wine);
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 800px) {
+
+    .accessories-hero {
+        min-height: 350px;
+    }
+
+    .accessories-hero h1 {
+        font-size: 40px;
+    }
+
+    .accessories-category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .accessories-category {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+/* =====================================
+   PRODUKTOVÉ KARTY
+===================================== */
+
+.products-section {
+    padding: 80px 8%;
+    background-color: #F5EFE6;
+    text-align: center;
+}
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.product-card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    text-align: left;
+    border: 1px solid #E6D8C7;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(53, 38, 42, 0.12);
+}
+
+.product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #35262A;
+    margin-bottom: 12px;
+}
+
+.product-card p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #35262A;
+    line-height: 1.6;
+}
+
+.product-card p:nth-of-type(2) {
+    color: #722F42;
+    font-weight: 600;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.products-section {
+    padding: 80px 8%;
+    background-color: #F5EFE6;
+    text-align: center;
+}
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.product-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border: 1px solid #E6D8C7;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(53, 38, 42, 0.12);
+}
+
+.product-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #35262A;
+    font-size: 21px;
+}
+
+.product-card p {
+    font-family: 'Montserrat', sans-serif;
+    color: #35262A;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.product-card select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #E6D8C7;
+    background: #FFFFFF;
+}
