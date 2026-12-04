@@ -40,7 +40,7 @@
     let posun = 0;
     let casovacHledani = null;
 
-    // Nastavení nadpisu stránky
+ 
     const nazevKategorie = KATEGORIE[vybranaKategorie] || "Všechny komponenty";
     document.getElementById("nadpis").textContent = nazevKategorie;
     document.title = `DUNNO – ${nazevKategorie}`;
@@ -90,7 +90,7 @@
       tlacitkoDalsi.hidden = posun >= data.total;
     }
 
-    // Ovládací prvky
+
     document.getElementById("nacist-dalsi").onclick = () => nactiProdukty(false);
     document.getElementById("razeni").onchange = () => nactiProdukty(true);
     document.getElementById("hledat").oninput = () => {
@@ -98,7 +98,7 @@
       casovacHledani = setTimeout(() => nactiProdukty(true), 250);
     };
 
-    // První načtení po otevření stránky
+   
     nactiProdukty(true);
   </script>
 </body>
