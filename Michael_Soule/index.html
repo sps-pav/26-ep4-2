@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}AutoBar – Úvodní stránka{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Vítejte v autobazaru AutoBar</h1>
+    <p>Prověřené ojeté vozy s jasným původem, garancí najetých kilometrů a možností okamžité rezervace online.</p>
+    <a href="{{ url_for('katalog') }}" class="btn btn-primary">Prohlédnout nabídku vozů</a>
+</section>
+
+<section class="section">
+    <h2>Proč nakoupit u nás</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Garance původu a km</h3>
+            <p>Každý vůz prochází důkladnou technickou kontrolou a prověřením historie VIN.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Online rezervace</h3>
+            <p>Vybraný vůz si můžete nezávazně zarezervovat z pohodlí domova.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Flexibilní financování</h3>
+            <p>Možnost platby v hotovosti, bankovním převodem i na splátky.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Aktuální výběr z nabídky</h2>
+    <div class="cars-grid">
+        {% for vuz in vozy %}
+        <article class="car-card">
+            <div class="car-header">
+                <span class="car-brand">{{ vuz.znacka }} • {{ vuz.karoserie }}</span>
+                <span class="badge badge-{{ vuz.stav }}">
+                    {% if vuz.stav == 'skladem' %}Skladem{% elif vuz.stav == 'rezervovano' %}Rezervováno{% else %}Prodáno{% endif %}
+                </span>
+            </div>
+            <h3>{{ vuz.nazev }}</h3>
+            <p class="car-specs">{{ vuz.rok_vyroby }} • {{ "{:,}".format(vuz.najezd_km).replace(",", " ") }} km • {{ vuz.palivo }} • {{ vuz.prevodovka }}</p>
+            <div class="car-footer">
+                <strong class="car-price">{{ vuz.cena_kc | kc }}</strong>
+                <a href="{{ url_for('katalog') }}" class="btn btn-outline">Detail v katalogu</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

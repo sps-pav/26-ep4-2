@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Platba, převzetí a stavy objednávky – AutoBar{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Platba, převzetí vozu a průběh objednávky</h1>
+    <p>Přehled podmínek nákupu a rezervace vozidel v autobazaru AutoBar.</p>
+</section>
+
+<div class="info-grid">
+    <section class="info-box">
+        <h2>Způsoby platby</h2>
+        <ul>
+            <li><strong>Bankovním převodem:</strong> Úhrada na základě zálohové faktury před převzetím vozu.</li>
+            <li><strong>V hotovosti na pobočce:</strong> Do zákonného limitu při podpisu kupní smlouvy.</li>
+            <li><strong>Spotřebitelský úvěr:</strong> Zajištění financování přímo na pobočce s akontací od 10 %.</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Převzetí a doprava vozu</h2>
+        <ul>
+            <li><strong>Osobní odběr na pobočce:</strong> Zdarma, včetně vyřízení přepisu a povinného ručení.</li>
+            <li><strong>Dovoz vozu až domů:</strong> Přeprava odtahovým vozem po celé ČR dle individuální domluvy.</li>
+        </ul>
+    </section>
+</div>
+
+<section class="info-box mt-2">
+    <h2>Stavy objednávky v systému</h2>
+    <table class="status-table">
+        <thead>
+            <tr>
+                <th>Stav v DB</th>
+                <th>Význam pro zákazníka</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>nova</code></td>
+                <td>Objednávka / rezervace byla přijata systémem a čeká na potvrzení prodejcem.</td>
+            </tr>
+            <tr>
+                <td><code>potvrzena</code></td>
+                <td>Vůz je pro zákazníka blokován (stav vozu se mění na <code>rezervovano</code>), domlouvá se termín předání.</td>
+            </tr>
+            <tr>
+                <td><code>dokoncena</code></td>
+                <td>Kupní smlouva je podepsána, vůz zaplacen a předán zákazníkovi (stav vozu <code>prodano</code>).</td>
+            </tr>
+            <tr>
+                <td><code>zrusena</code></td>
+                <td>Rezervace byla zrušena zákazníkem nebo vypršela její platnost; vůz se vrací zpět do nabídky (<code>skladem</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}

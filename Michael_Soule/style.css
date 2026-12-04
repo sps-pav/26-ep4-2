@@ -1,0 +1,340 @@
+/* Základní reset a proměnné */
+:root {
+    --primary: #0f172a;
+    --accent: #e11d48;
+    --accent-hover: #be123c;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Hlavička a navigace */
+.site-header {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 1rem 0;
+    border-bottom: 3px solid var(--accent);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.main-nav {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Hlavní obsah */
+.main-content {
+    flex: 1;
+    padding: 2rem 1.25rem;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+}
+
+.page-header p {
+    color: var(--muted);
+}
+
+/* Hero sekce */
+.hero {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.hero p {
+    color: #cbd5e1;
+    max-width: 640px;
+    margin: 0 auto 1.5rem auto;
+}
+
+/* Tlačítka */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn-primary:disabled,
+.btn-disabled {
+    background-color: #94a3b8;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+/* Sekce a mřížky */
+.section {
+    margin-bottom: 2.5rem;
+}
+
+.section h2 {
+    margin-bottom: 1.25rem;
+    color: var(--primary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.feature-card,
+.info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.feature-card h3,
+.info-box h2 {
+    margin-bottom: 0.6rem;
+    color: var(--primary);
+}
+
+/* Karty vozidel */
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.car-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.car-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.car-brand {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.car-card h2,
+.car-card h3 {
+    font-size: 1.25rem;
+    color: var(--primary);
+    margin-bottom: 0.6rem;
+}
+
+.car-specs {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.specs-list {
+    list-style: none;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+}
+
+.specs-list li {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.car-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+}
+
+.car-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.car-price {
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+/* Stavové štítky */
+.badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+
+.badge-skladem {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-rezervovano {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-prodano {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Informační rozložení a tabulka */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-box ul {
+    padding-left: 1.2rem;
+}
+
+.info-box li {
+    margin-bottom: 0.5rem;
+}
+
+.mt-2 {
+    margin-top: 1.5rem;
+}
+
+.status-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+}
+
+.status-table th,
+.status-table td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.status-table th {
+    background-color: var(--bg);
+    color: var(--primary);
+}
+
+/* Patička */
+.site-footer {
+    background-color: var(--primary);
+    color: #94a3b8;
+    text-align: center;
+    padding: 1.25rem 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+}

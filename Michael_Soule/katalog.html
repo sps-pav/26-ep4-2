@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Katalog vozů – AutoBar{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Katalog vozidel</h1>
+    <p>Aktuální nabídka prověřených vozů připravených k prodeji nebo rezervaci.</p>
+</section>
+
+<section class="cars-grid">
+    {% for vuz in vozy %}
+    <article class="car-card">
+        <div class="car-header">
+            <span class="car-brand">{{ vuz.znacka }} • {{ vuz.karoserie }}</span>
+            <span class="badge badge-{{ vuz.stav }}">
+                {% if vuz.stav == 'skladem' %}Skladem{% elif vuz.stav == 'rezervovano' %}Rezervováno{% else %}Prodáno{% endif %}
+            </span>
+        </div>
+        <h2>{{ vuz.nazev }}</h2>
+        <ul class="specs-list">
+            <li><strong>Rok výroby:</strong> {{ vuz.rok_vyroby }}</li>
+            <li><strong>Nájezd:</strong> {{ "{:,}".format(vuz.najezd_km).replace(",", " ") }} km</li>
+            <li><strong>Palivo:</strong> {{ vuz.palivo }}</li>
+            <li><strong>Převodovka:</strong> {{ vuz.prevodovka }}</li>
+        </ul>
+        <p class="car-desc">{{ vuz.popis }}</p>
+        <div class="car-footer">
+            <strong class="car-price">{{ vuz.cena_kc | kc }}</strong>
+            {% if vuz.stav == 'skladem' %}
+            <button type="button" class="btn btn-primary" disabled title="Bude aktivní ve 2. fázi">Rezervovat vůz</button>
+            {% else %}
+            <button type="button" class="btn btn-disabled" disabled>Nedostupné</button>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
