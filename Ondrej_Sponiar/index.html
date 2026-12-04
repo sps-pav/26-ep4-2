@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PráceHned.cz – Poptávky a nabídky</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #16a34a;
+            --warning: #d97706;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+        /* Navigace */
+        header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 10; }
+        nav { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; cursor: pointer; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 1.2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; cursor: pointer; padding: 0.3rem 0.5rem; border-radius: 6px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); background: #eff6ff; }
+        .user-bar { display: flex; align-items: center; gap: 0.75rem; }
+        .wallet-badge { background: #dbeafe; color: #1e40af; padding: 0.35rem 0.85rem; border-radius: 999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+        select.user-switcher { padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 500; background: #fff; }
+
+        /* Hlavní obsah */
+        main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+
+        /* Tlačítka */
+        .btn { background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500; display: inline-block; text-decoration: none; }
+        .btn:hover { background: var(--primary-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: #eff6ff; }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #15803d; }
+        .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+
+        /* Karty a mřížka */
+        .grid { display: grid; gap: 1rem; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+        .demand-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 4px; font-weight: 600; }
+        .badge-open { background: #dcfce7; color: #166534; }
+        .badge-progress { background: #fef3c7; color: #92400e; }
+        .badge-completed { background: #e2e8f0; color: #334155; }
+        .price { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; text-align: right; }
+
+        /* Formuláře */
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+        input, textarea, select { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+        textarea { min-height: 90px; resize: vertical; }
+
+        /* Nabídky uvnitř detailu */
+        .offer-item { border-top: 1px solid var(--border); padding: 1rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .offer-item:first-child { border-top: none; }
+
+        /* Tabulka transakcí */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { background: #f1f5f9; font-weight: 600; }
+        .tx-plus { color: var(--success); font-weight: 600; }
+        .tx-minus { color: #dc2626; font-weight: 600; }
+
+        .alert { padding: 0.85rem 1rem; border-radius: 6px; margin-bottom: 1rem; background: #dbeafe; color: #1e40af; font-weight: 500; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a class="logo" onclick="showView('poptavky')">PráceHned.cz</a>
+        <ul class="nav-links">
+            <li><a id="nav-poptavky" class="active" onclick="showView('poptavky')">Katalog poptávek</a></li>
+            <li><a id="nav-nova" onclick="showView('nova')">+ Vložit poptávku</a></li>
+            <li><a id="nav-moje" onclick="showView('moje')">Moje zakázky</a></li>
+            <li><a id="nav-penezenka" onclick="showView('penezenka')">Peněženka</a></li>
+        </ul>
+        <div class="user-bar">
+            <span class="wallet-badge" onclick="showView('penezenka')" id="header-balance">5 000 Kč</span>
+            <select id="user-select" class="user-switcher" onchange="switchUser(this.value)" title="Přepnout přihlášeného uživatele"></select>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div id="alert-box" class="alert"></div>
+
+    <!-- 1. KATALOG POPTÁVEK -->
+    <section id="view-poptavky" class="view active">
+        <div class="section-header">
+            <h1>Katalog poptávek</h1>
+            <button class="btn" onclick="showView('nova')">+ Vložit novou poptávku</button>
+        </div>
+        <div id="demands-list" class="grid"></div>
+    </section>
+
+    <!-- 2. DETAIL POPTÁVKY A NABÍDKY -->
+    <section id="view-detail" class="view">
+        <div class="section-header">
+            <button class="btn btn-outline btn-sm" onclick="showView('poptavky')">← Zpět na přehled</button>
+        </div>
+        <div id="demand-detail-content"></div>
+    </section>
+
+    <!-- 3. NOVÁ POPTÁVKA -->
+    <section id="view-nova" class="view">
+        <div class="section-header">
+            <h1>Vložit novou poptávku</h1>
+        </div>
+        <div class="card" style="max-width: 650px;">
+            <form onsubmit="createDemand(event)">
+                <div class="form-group">
+                    <label>Název zakázky</label>
+                    <input type="text" id="new-title" required placeholder="Např. Nakódování jednostránkového webu">
+                </div>
+                <div class="form-group">
+                    <label>Kategorie</label>
+                    <select id="new-category">
+                        <option value="Web a programování">Web a programování</option>
+                        <option value="Grafika a design">Grafika a design</option>
+                        <option value="Texty a překlady">Texty a překlady</option>
+                        <option value="Drobné opravy">Drobné opravy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Orientační rozpočet (Kč)</label>
+                    <input type="number" id="new-budget" min="100" step="50" required placeholder="2000">
+                </div>
+                <div class="form-group">
+                    <label>Detailní popis práce</label>
+                    <textarea id="new-desc" required placeholder="Popište, co přesně potřebujete vytvořit nebo opravit..."></textarea>
+                </div>
+                <button type="submit" class="btn">Zveřejnit poptávku</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 4. MOJE ZAKÁZKY A NABÍDKY -->
+    <section id="view-moje" class="view">
+        <div class="section-header">
+            <h1>Moje zakázky a přijaté práce</h1>
+        </div>
+        <h2 style="margin-bottom: 0.75rem; font-size: 1.1rem;">Poptávky, které jsem zadal</h2>
+        <div id="my-created-demands" class="grid" style="margin-bottom: 2rem;"></div>
+
+        <h2 style="margin-bottom: 0.75rem; font-size: 1.1rem;">Zakázky, na kterých pracuji (vyhrané nabídky)</h2>
+        <div id="my-won-demands" class="grid"></div>
+    </section>
+
+    <!-- 5. VIRTUÁLNÍ PENĚŽENKA -->
+    <section id="view-penezenka" class="view">
+        <div class="section-header">
+            <h1>Virtuální peněženka</h1>
+            <button class="btn btn-success" onclick="topUpWallet()">+ Dobít 2 000 Kč</button>
+        </div>
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <p style="color: var(--muted);">Aktuální dostupný zůstatek</p>
+            <div style="font-size: 2rem; font-weight: 800; color: var(--primary);" id="wallet-big-balance">0 Kč</div>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem;">
+                Při přijetí nabídky se částka zablokuje v úschově (escrow). Po potvrzení dokončení práce se automaticky převede řešiteli.
+            </p>
+        </div>
+        <div class="card">
+            <h3>Historie transakcí</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Datum</th>
+                        <th>Typ</th>
+                        <th>Popis</th>
+                        <th>Částka</th>
+                    </tr>
+                </thead>
+                <tbody id="tx-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Výchozí data (odpovídají schema.sql)
+    const defaultState = {
+        currentUserId: 1,
+        users: [
+            { id: 1, name: "Jan Novák", balance: 5000 },
+            { id: 2, name: "Petr Svoboda", balance: 1200 },
+            { id: 3, name: "Eva Dvořáková", balance: 8000 }
+        ],
+        demands: [
+            {
+                id: 1,
+                clientId: 1,
+                workerId: null,
+                category: "Grafika a design",
+                title: "Tvorba loga pro kavárnu",
+                description: "Hledám grafika pro návrh minimalistického loga ve vektoru (SVG, PDF).",
+                budget: 2500,
+                agreedPrice: null,
+                status: "open"
+            },
+            {
+                id: 2,
+                clientId: 3,
+                workerId: null,
+                category: "Web a programování",
+                title: "Úprava responzivity webu",
+                description: "Potřebuji opravit zobrazení mobilního menu na firemním webu.",
+                budget: 1200,
+                agreedPrice: null,
+                status: "open"
+            }
+        ],
+        offers: [
+            {
+                id: 1,
+                demandId: 1,
+                workerId: 2,
+                price: 2300,
+                message: "Dobrý den, logo dodám do 3 dnů včetně 3 grafických návrhů.",
+                status: "pending"
+            }
+        ],
+        transactions: [
+            { id: 1, userId: 1, type: "Vklad", note: "Počáteční kredit", amount: 5000, date: "04.12.2026" },
+            { id: 2, userId: 2, type: "Vklad", note: "Počáteční kredit", amount: 1200, date: "04.12.2026" },
+            { id: 3, userId: 3, type: "Vklad", note: "Počáteční kredit", amount: 8000, date: "04.12.2026" }
+        ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("pracehned_db")) || defaultState;
+    let selectedDemandId = null;
+
+    function saveState() {
+        localStorage.setItem("pracehned_db", JSON.stringify(state));
+        renderAll();
+    }
+
+    function getCurrentUser() {
+        return state.users.find(u => u.id === Number(state.currentUserId));
+    }
+
+    function getUserName(id) {
+        const u = state.users.find(u => u.id === Number(id));
+        return u ? u.name : "Neznámý";
+    }
+
+    function formatPrice(num) {
+        return Number(num).toLocaleString("cs-CZ") + " Kč";
+    }
+
+    function notify(msg) {
+        const box = document.getElementById("alert-box");
+        box.textContent = msg;
+        box.style.display = "block";
+        setTimeout(() => { box.style.display = "none"; }, 4000);
+    }
+
+    function switchUser(id) {
+        state.currentUserId = Number(id);
+        saveState();
+        notify("Přepnuto na uživatele: " + getCurrentUser().name);
+    }
+
+    function showView(viewName) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+        document.getElementById("view-" + viewName).classList.add("active");
+        const navEl = document.getElementById("nav-" + viewName);
+        if (navEl) navEl.classList.add("active");
+        renderAll();
+    }
+
+    function statusBadge(status) {
+        if (status === "open") return '<span class="badge badge-open">Otevřeno</span>';
+        if (status === "in_progress") return '<span class="badge badge-progress">Rozpracováno (peníze v úschově)</span>';
+        return '<span class="badge badge-completed">Dokončeno a vyplaceno</span>';
+    }
+
+    function openDetail(demandId) {
+        selectedDemandId = demandId;
+        showView("detail");
+    }
+
+    // Vytvoření poptávky
+    function createDemand(e) {
+        e.preventDefault();
+        const user = getCurrentUser();
+        const newDemand = {
+            id: Date.now(),
+            clientId: user.id,
+            workerId: null,
+            category: document.getElementById("new-category").value,
+            title: document.getElementById("new-title").value,
+            description: document.getElementById("new-desc").value,
+            budget: Number(document.getElementById("new-budget").value),
+            agreedPrice: null,
+            status: "open"
+        };
+        state.demands.unshift(newDemand);
+        e.target.reset();
+        saveState();
+        notify("Poptávka byla úspěšně vložena.");
+        showView("poptavky");
+    }
+
+    // Podání nabídky
+    function submitOffer(e, demandId) {
+        e.preventDefault();
+        const user = getCurrentUser();
+        const price = Number(document.getElementById("offer-price").value);
+        const message = document.getElementById("offer-msg").value;
+
+        state.offers.push({
+            id: Date.now(),
+            demandId: demandId,
+            workerId: user.id,
+            price: price,
+            message: message,
+            status: "pending"
+        });
+        saveState();
+        notify("Vaše nabídka byla odeslána zadavateli.");
+    }
+
+    // Přijetí nabídky (blokace peněz z peněženky zadavatele)
+    function acceptOffer(offerId) {
+        const offer = state.offers.find(o => o.id === offerId);
+        const demand = state.demands.find(d => d.id === offer.demandId);
+        const client = getCurrentUser();
+
+        if (client.balance < offer.price) {
+            alert("Nemáte dostatek peněz v peněžence! Nejprve si dobijte kredit.");
+            return;
+        }
+
+        // Odečtení peněz do úschovy (escrow)
+        client.balance -= offer.price;
+        state.transactions.unshift({
+            id: Date.now(),
+            userId: client.id,
+            type: "Úschova (Escrow)",
+            note: "Blokace za zakázku: " + demand.title,
+            amount: -offer.price,
+            date: new Date().toLocaleDateString("cs-CZ")
+        });
+
+        demand.status = "in_progress";
+        demand.workerId = offer.workerId;
+        demand.agreedPrice = offer.price;
+
+        state.offers.forEach(o => {
+            if (o.demandId === demand.id) {
+                o.status = (o.id === offer.id) ? "accepted" : "rejected";
+            }
+        });
+
+        saveState();
+        notify("Nabídka přijata! Částka " + formatPrice(offer.price) + " byla zablokována z vaší peněženky.");
+    }
+
+    // Potvrzení dokončení práce -> převod peněz řešiteli
+    function completeDemand(demandId) {
+        const demand = state.demands.find(d => d.id === demandId);
+        const worker = state.users.find(u => u.id === demand.workerId);
+
+        worker.balance += demand.agreedPrice;
+        demand.status = "completed";
+
+        state.transactions.unshift({
+            id: Date.now(),
+            userId: worker.id,
+            type: "Výplata za zakázku",
+            note: "Dokončená práce: " + demand.title,
+            amount: demand.agreedPrice,
+            date: new Date().toLocaleDateString("cs-CZ")
+        });
+
+        saveState();
+        notify("Zakázka dokončena! Peníze (" + formatPrice(demand.agreedPrice) + ") byly převedeny řešiteli " + worker.name + ".");
+    }
+
+    function topUpWallet() {
+        const user = getCurrentUser();
+        user.balance += 2000;
+        state.transactions.unshift({
+            id: Date.now(),
+            userId: user.id,
+            type: "Dobití kreditu",
+            note: "Vklad do virtuální peněženky",
+            amount: 2000,
+            date: new Date().toLocaleDateString("cs-CZ")
+        });
+        saveState();
+        notify("Peněženka byla navýšena o 2 000 Kč.");
+    }
+
+    function renderDemandCard(d) {
+        const offersCount = state.offers.filter(o => o.demandId === d.id).length;
+        return `
+            <article class="card demand-card">
+                <div>
+                    ${statusBadge(d.status)}
+                    <span style="font-size: 0.8rem; color: var(--muted); margin-left: 0.5rem;">${d.category}</span>
+                    <h3 style="margin-top: 0.4rem;">${d.title}</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem;">
+                        Zadavatel: <strong>${getUserName(d.clientId)}</strong> • Nabídek: ${offersCount}
+                    </p>
+                </div>
+                <div>
+                    <div class="price">${formatPrice(d.agreedPrice || d.budget)}</div>
+                    <button class="btn btn-outline btn-sm" onclick="openDetail(${d.id})">Otevřít detail</button>
+                </div>
+            </article>
+        `;
+    }
+
+    function renderDetail() {
+        const container = document.getElementById("demand-detail-content");
+        const d = state.demands.find(item => item.id === selectedDemandId);
+        if (!d) return;
+
+        const currentUser = getCurrentUser();
+        const isOwner = d.clientId === currentUser.id;
+        const offers = state.offers.filter(o => o.demandId === d.id);
+        const alreadyOffered = offers.some(o => o.workerId === currentUser.id);
+
+        let actionHtml = "";
+        if (d.status === "in_progress" && isOwner) {
+            actionHtml = `
+                <div style="margin-top: 1rem; padding: 1rem; background: #fef3c7; border-radius: 6px;">
+                    <p><strong>Řešitel ${getUserName(d.workerId)} pracuje na zakázce.</strong></p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">Jakmile práci odevzdá, potvrďte dokončení a peníze (${formatPrice(d.agreedPrice)}) se převedou na jeho účet.</p>
+                    <button class="btn btn-success" onclick="completeDemand(${d.id})">✓ Potvrdit dokončení a vyplatit peníze</button>
+                </div>
+            `;
+        }
+
+        let offersHtml = offers.length === 0
+            ? '<p style="color: var(--muted);">Zatím nebyly podány žádné nabídky.</p>'
+            : offers.map(o => `
+                <div class="offer-item">
+                    <div>
+                        <strong>${getUserName(o.workerId)}</strong>
+                        <p style="font-size: 0.9rem; color: var(--text); margin-top: 0.25rem;">${o.message}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 700; font-size: 1.1rem;">${formatPrice(o.price)}</div>
+                        ${d.status === "open" && isOwner
+                            ? `<button class="btn btn-sm" style="margin-top:0.35rem;" onclick="acceptOffer(${o.id})">Přijmout nabídku</button>`
+                            : `<span style="font-size:0.8rem; color:var(--muted);">${o.status === 'accepted' ? 'Vybraná nabídka' : ''}</span>`
+                        }
+                    </div>
+                </div>
+            `).join("");
+
+        let newOfferForm = "";
+        if (d.status === "open" && !isOwner && !alreadyOffered) {
+            newOfferForm = `
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem;">Podat nabídku na tuto poptávku</h3>
+                    <form onsubmit="submitOffer(event, ${d.id})">
+                        <div class="form-group">
+                            <label>Vaše cena (Kč)</label>
+                            <input type="number" id="offer-price" value="${d.budget}" min="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Zpráva pro zadavatele</label>
+                            <textarea id="offer-msg" required placeholder="Napište, kdy a jak zakázku zpracujete..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Odeslat nabídku</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        container.innerHTML = `
+            <div class="card">
+                ${statusBadge(d.status)}
+                <h1 style="margin: 0.5rem 0;">${d.title}</h1>
+                <p style="color: var(--muted); margin-bottom: 1rem;">Zadavatel: ${getUserName(d.clientId)} • Rozpočet: <strong>${formatPrice(d.budget)}</strong></p>
+                <p>${d.description}</p>
+                ${actionHtml}
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="margin-bottom: 0.5rem;">Nabídky řešitelů (${offers.length})</h3>
+                ${offersHtml}
+            </div>
+            ${newOfferForm}
+        `;
+    }
+
+    function renderAll() {
+        const currentUser = getCurrentUser();
+
+        // Přepínač uživatelů a zůstatek
+        const select = document.getElementById("user-select");
+        select.innerHTML = state.users.map(u =>
+            `<option value="${u.id}" ${u.id === currentUser.id ? "selected" : ""}>${u.name}</option>`
+        ).join("");
+        document.getElementById("header-balance").textContent = formatPrice(currentUser.balance);
+        document.getElementById("wallet-big-balance").textContent = formatPrice(currentUser.balance);
+
+        // Katalog
+        document.getElementById("demands-list").innerHTML = state.demands.map(renderDemandCard).join("");
+
+        // Moje zakázky
+        const created = state.demands.filter(d => d.clientId === currentUser.id);
+        document.getElementById("my-created-demands").innerHTML = created.length
+            ? created.map(renderDemandCard).join("")
+            : '<p style="color:var(--muted);">Zatím jste nevložili žádnou poptávku.</p>';
+
+        const won = state.demands.filter(d => d.workerId === currentUser.id);
+        document.getElementById("my-won-demands").innerHTML = won.length
+            ? won.map(renderDemandCard).join("")
+            : '<p style="color:var(--muted);">Zatím nepracujete na žádné zakázce.</p>';
+
+        // Transakce peněženky
+        const txs = state.transactions.filter(t => t.userId === currentUser.id);
+        document.getElementById("tx-table-body").innerHTML = txs.map(t => `
+            <tr>
+                <td>${t.date}</td>
+                <td>${t.type}</td>
+                <td>${t.note}</td>
+                <td class="${t.amount >= 0 ? 'tx-plus' : 'tx-minus'}">${t.amount >= 0 ? '+' : ''}${formatPrice(t.amount)}</td>
+            </tr>
+        `).join("");
+
+        renderDetail();
+    }
+
+    renderAll();
+</script>
+</body>
+</html>
