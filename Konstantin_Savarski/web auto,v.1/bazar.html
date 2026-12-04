@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Royal Motors</title>
+  <link rel="stylesheet" href="bazar grafika.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="bazar.html">Royal Motors</a>
+
+  <nav class="main-nav" id="mainNav" aria-label="Hlavní navigace">
+    <ul>
+      <li><a href="bazar.html">Domů</a></li>
+      <li><a href="seznamautoru.html">Seznam autorů</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+      <li><a href="oprojektu.html">O projektu</a></li>
+    </ul>
+  </nav>
+
+
+      <div class="header-controls">
+        <button id="themeToggle" class="icon-btn" aria-label="Přepnout motiv">🌙</button>
+        <button id="hamburger" class="icon-btn" aria-label="Otevřít menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="content" tabindex="-1">
+    <section class="intro">
+      <h1>Vybrané luxusní vozy</h1>
+      <p class="lead">Galerie, popisy a technické tabulky.</p>
+    </section>
+
+    <section class="cards" aria-label="Seznam aut">
+      
+      <!-- Bugatti -->
+      <article class="card" data-brand="Bugatti">
+        <div class="card-media">
+          <img src="h:\škola\PRO\auto,v.1\Foto aut\Bugatti-Chiron-side.webp" alt="Bugatti Chiron" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>Bugatti Chiron</h2>
+          <p>Hypercar s extrémním výkonem a exkluzivním zpracováním.</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="bugatti.html">Detail</a>
+            <button class="compare-btn" data-model="Chiron" data-brand="Bugatti">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Porsche -->
+      <article class="card" data-brand="Porsche">
+        <div class="card-media">
+          <img src="h:\škola\PRO\auto,v.1\Foto aut\Porsche-911-GT3-first.jpg" alt="Porsche 911 GT3" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>Porsche 911 GT3</h2>
+          <p>Sportovní charakter a precizní jízdní vlastnosti.</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="porsche.html">Detail</a>
+            <button class="compare-btn" data-model="911 GT3" data-brand="Porsche">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- McLaren -->
+      <article class="card" data-brand="McLaren">
+        <div class="card-media">
+          <img src="h:\škola\PRO\auto,v.1\Foto aut\McLaren-720S-first.jpg" alt="McLaren 720S" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>McLaren 720S</h2>
+          <p>Lehká konstrukce a závodní technologie v civilní podobě.</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="mclaren.html">Detail</a>
+            <button class="compare-btn" data-model="720S" data-brand="McLaren">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lamborghini -->
+      <article class="card" data-brand="Lamborghini">
+        <div class="card-media">
+          <img src="h:\škola\PRO\auto,v.1\Foto aut\Lamborghini-Aventador-front1.jpg" alt="Lamborghini Aventador" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>Lamborghini Aventador</h2>
+          <p>Italská divočina, ostré linie a hlasitý motor.</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="lamborghini.html">Detail</a>
+            <button class="compare-btn" data-model="Aventador" data-brand="Lamborghini">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ferrari -->
+      <article class="card" data-brand="Ferrari">
+        <div class="card-media">
+          <img src="Foto aut/FERRARI-488-side.jpg" alt="Ferrari 488" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>Ferrari 488</h2>
+          <p>Tradice závodů, emoce a ikonický design.</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="ferrari.html">Detail</a>
+            <button class="compare-btn" data-model="488" data-brand="Ferrari">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pagani -->
+      <article class="card" data-brand="Pagani">
+        <div class="card-media">
+          <img src="Foto aut/PAGANI-Huayra-top.jpg" alt="Pagani Huayra" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>Pagani Huayra</h2>
+          <p>Ruční výroba, umělecké detaily a extrémní exkluzivita.</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="pagani.html">Detail</a>
+            <button class="compare-btn" data-model="Huayra" data-brand="Pagani">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+<!-- Bentley -->
+      <article class="card" data-brand="Bentley">
+        <div class="card-media">
+          <img src="h:\škola\PRO\auto,v.1\Foto aut\Bentlay-front1.webp" alt="Bentley Continental GT" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2>Bentley Continental GT</h2>
+          <p> Ostré řízení a silný motor, které dělají z jízdy zážitek</p>
+          <div class="card-actions">
+            <a class="compare-btn" href="bentlay.html">Detail</a>
+            <button class="compare-btn" data-model="Continental GT" data-brand="Bentley">Přidat do srovnání</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="compare-panel" aria-label="Srovnání modelů">
+      <h2>Srovnání modelů</h2>
+      <p class="muted">Vyberte až dva modely kliknutím na tlačítko <strong>Přidat do srovnání</strong>.</p>
+      <div class="compare-selected" id="compareSelected"></div>
+      <div class="compare-table-wrap" id="compareTableWrap" hidden>
+        <table class="compare-table" id="compareTable" aria-live="polite">
+          <thead>
+            <tr>
+              <th>Parametr</th>
+              <th id="modelA">Model A</th>
+              <th id="modelB">Model B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Výkon</td><td id="powerA">-</td><td id="powerB">-</td></tr>
+            <tr><td>Max rychlost</td><td id="topA">-</td><td id="topB">-</td></tr>
+            <tr><td>Zrychlení 0-100 km/h</td><td id="accA">-</td><td id="accB">-</td></tr>
+            <tr><td>Hmotnost</td><td id="weightA">-</td><td id="weightB">-</td></tr>
+            <tr><td>Cena orientačně</td><td id="priceA">-</td><td id="priceB">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="compare-actions">
+        <button id="clearCompare" class="btn ghost">Vymazat</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+    <div class="social-links">
+
+      <a href="https://www.instagram.com/ukazkaru/" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="social-icon">
+   <i class="fa-brands fa-instagram"></i> Instagram
+  </a>
+
+      <a href="https://www.youtube.com/@Uka%C5%BEK%C3%A1ruOfficial" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="social-icon">
+   <i class="fa-brands fa-youtube"></i> YouTube
+  </a>
+
+  <div class="footer-contact">
+  <p>Email: info@luxurycars.com</p>
+  <p>Telefon: +420 696 977 420</p>
+  </div>
+  </footer>
+
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Zavřít">✕</button>
+    <img class="lightbox-img" alt="">
+    <div class="lightbox-caption"></div>
+    <button class="lightbox-prev" aria-label="Předchozí">‹</button>
+    <button class="lightbox-next" aria-label="Další">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
