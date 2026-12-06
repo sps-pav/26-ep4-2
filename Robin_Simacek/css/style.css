@@ -82,3 +82,59 @@ footer {
     text-align: center;
     padding: 15px;
 }
+
+/* Přihlašovací a registrační formuláře */
+.formular {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #f5e9d1;
+    border: 1px solid #b69a6a;
+    text-align: center;
+}
+
+.formular h2 {
+    margin-top: 0;
+    color: #604329;
+}
+
+.formular form {
+    text-align: left;
+}
+
+.formular label {
+    display: block;
+    margin-top: 15px;
+}
+
+.formular input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #b69a6a;
+    background-color: #fffaf0;
+}
+
+.formular button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background-color: #604329;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.formular button:hover {
+    background-color: #38271c;
+}
+
+.formular a {
+    color: #604329;
+    text-decoration: none;
+}
+
+.formular a:hover {
+    text-decoration: underline;
+}
