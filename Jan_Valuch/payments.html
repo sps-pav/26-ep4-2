@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School E-Shop | Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo">TechShop</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="payment.html">Checkout</a></li>
+      </ul>
+      <a href="cart.html" class="cart-btn">Cart (2)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Your Shopping Cart</h1>
+
+    <div class="product-card" style="gap: 1rem;">
+      <!-- Cart Item 1 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+        <div>
+          <h3 class="product-title">Wireless Headphones</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Quantity: 1</p>
+        </div>
+        <p class="product-price">$49.99</p>
+      </div>
+
+      <!-- Cart Item 2 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+        <div>
+          <h3 class="product-title">Ergonomic Mouse</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Quantity: 1</p>
+        </div>
+        <p class="product-price">$24.50</p>
+      </div>
+
+      <!-- Total -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.5rem;">
+        <strong>Total:</strong>
+        <p class="product-price" style="font-size:1.3rem;">$74.49</p>
+      </div>
+
+      <a href="payment.html" class="btn" style="text-align:center;">Proceed to Payment</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 TechShop — School E-Shop Project</p>
+  </footer>
+
+</body>
+</html>
