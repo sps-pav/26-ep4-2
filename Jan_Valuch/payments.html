@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School E-Shop | Payment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo">TechShop</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="payment.html">Checkout</a></li>
+      </ul>
+      <a href="cart.html" class="cart-btn">Cart (2)</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width: 600px;">
+    <h1 class="section-title">Checkout & Payment</h1>
+
+    <form class="product-card" action="index.html" method="get" style="gap: 1rem;">
+      <label>
+        <strong>Full Name</strong>
+        <input type="text" placeholder="Jane Doe" required
+          style="width:100%; padding:0.6rem; margin-top:0.3rem; border:1px solid var(--border); border-radius:8px;" />
+      </label>
+
+      <label>
+        <strong>Email Address</strong>
+        <input type="email" placeholder="jane@example.com" required
+          style="width:100%; padding:0.6rem; margin-top:0.3rem; border:1px solid var(--border); border-radius:8px;" />
+      </label>
+
+      <label>
+        <strong>Shipping Address</strong>
+        <input type="text" placeholder="123 Main Street, City" required
+          style="width:100%; padding:0.6rem; margin-top:0.3rem; border:1px solid var(--border); border-radius:8px;" />
+      </label>
+
+      <label>
+        <strong>Card Number</strong>
+        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required
+          style="width:100%; padding:0.6rem; margin-top:0.3rem; border:1px solid var(--border); border-radius:8px;" />
+      </label>
+
+      <div style="display:flex; gap:1rem;">
+        <label style="flex:1;">
+          <strong>Expiry Date</strong>
+          <input type="text" placeholder="MM/YY" maxlength="5" required
+            style="width:100%; padding:0.6rem; margin-top:0.3rem; border:1px solid var(--border); border-radius:8px;" />
+        </label>
+
+        <label style="flex:1;">
+          <strong>CVV</strong>
+          <input type="text" placeholder="123" maxlength="3" required
+            style="width:100%; padding:0.6rem; margin-top:0.3rem; border:1px solid var(--border); border-radius:8px;" />
+        </label>
+      </div>
+
+      <p style="font-weight:600; margin-top:0.5rem;">Amount Due: <span style="color:var(--primary);">$74.49</span></p>
+
+      <button type="submit" class="btn">Pay Now</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 TechShop — School E-Shop Project</p>
+  </footer>
+
+</body>
+</html>
