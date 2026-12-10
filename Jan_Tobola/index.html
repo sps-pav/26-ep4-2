@@ -4,189 +4,537 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>F1 TICKETS | Cherry GP</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="stranka-obal">
+    <header id="uvod" class="zahlavi">
+        <h1>F1 TICKETS · CHERRY GP</h1>
+        <p>Kalendář 24 závodů Formule 1 – kliknutím na závod rozklikneš výběr vstupenek.</p>
 
-        <!-- Úvodní blok -->
-        <header id="uvod" class="uvodni-blok">
-            <div class="uvodni-levy">
-                <h1>F1 TICKETS</h1>
-                <p class="podtitul">OFFICIAL GRAND PRIX PASSES</p>
-            </div>
-            <div class="uvodni-pravy">
-                <p>Vyber si velkou cenu, zvol tribunu a sestav si objednávku vstupenek na Formuli 1.</p>
-                <a href="#zavody" class="uvodni-odkaz">Přejít na závody ↓</a>
-            </div>
-        </header>
+        <nav class="menu">
+            <a href="#zavody">Závody (24)</a>
+            <span id="uzivatel-stav" class="uzivatel-odznak" hidden></span>
+            <button type="button" id="odhlasit-btn" class="tlacitko-odhlasit" hidden>Odhlásit se</button>
+        </nav>
 
-        <!-- Mřížka 2x2 se skleněnými kartami -->
-        <main id="zavody" class="sekce-karty">
-            <div class="mrizka-2x2">
+        <div class="horni-panely">
+            <details id="auth-panel" class="rozbalovaci-blok">
+                <summary id="auth-tlacitko" class="panel-tlacitko panel-tlacitko-tmave">Přihlášení / Registrace</summary>
 
-                <article class="sklo-karta" data-zavod="monza">
-                    <img src="https://images.unsplash.com/photo-1541773366418-28a1564d3158?auto=format&fit=crop&w=900&q=80" alt="Monza Grand Prix">
-                    <div class="sklo-stred">
-                        <span class="karta-stitek">MONZA · 04–06 ZÁŘÍ</span>
-                        <h2>VC ITÁLIE</h2>
-                        <p class="karta-cena">od 4 900 Kč</p>
-                        <div class="karta-tlacitka">
-                            <button type="button" class="karta-tlacitko vybrat-zavod" data-id="monza">KOUPIT LÍSTEK</button>
-                            <a href="#detail" class="karta-odkaz vybrat-zavod" data-id="monza">Detail</a>
+                <div class="rozbaleny-obsah">
+                    <div class="auth-mrizka">
+                        <div class="auth-karta">
+                            <span class="objednavka-stitek">ÚČET</span>
+                            <h3>Přihlášení</h3>
+                            <form id="form-prihlaseni" class="auth-form">
+                                <div class="pole-skupina">
+                                    <label for="login-email">E-mail</label>
+                                    <input id="login-email" type="email" placeholder="např. jan.novak@email.cz" required>
+                                </div>
+                                <div class="pole-skupina">
+                                    <label for="login-heslo">Heslo</label>
+                                    <input id="login-heslo" type="password" placeholder="Zadej heslo" required>
+                                </div>
+                                <button type="submit" class="tlacitko-odeslat">Přihlásit se</button>
+                            </form>
+                            <p id="login-zprava" class="auth-zprava"></p>
+                        </div>
+
+                        <div class="auth-karta">
+                            <span class="objednavka-stitek">NOVÝ ÚČET</span>
+                            <h3>Registrace</h3>
+                            <form id="form-registrace" class="auth-form">
+                                <div class="pole-skupina">
+                                    <label for="reg-jmeno">Jméno a příjmení</label>
+                                    <input id="reg-jmeno" type="text" placeholder="např. Jan Novák" required>
+                                </div>
+                                <div class="pole-skupina">
+                                    <label for="reg-email">E-mail</label>
+                                    <input id="reg-email" type="email" placeholder="např. jan.novak@email.cz" required>
+                                </div>
+                                <div class="pole-skupina">
+                                    <label for="reg-heslo">Heslo (min. 4 znaky)</label>
+                                    <input id="reg-heslo" type="password" minlength="4" placeholder="Zvol heslo" required>
+                                </div>
+                                <button type="submit" class="tlacitko-odeslat">Vytvořit účet</button>
+                            </form>
+                            <p id="reg-zprava" class="auth-zprava"></p>
                         </div>
                     </div>
-                </article>
-
-                <article class="sklo-karta" data-zavod="spielberg">
-                    <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=900&q=80" alt="Spielberg Grand Prix">
-                    <div class="sklo-stred">
-                        <span class="karta-stitek">SPIELBERG · 26–28 ČERVNA</span>
-                        <h2>VC RAKOUSKA</h2>
-                        <p class="karta-cena">od 4 200 Kč</p>
-                        <div class="karta-tlacitka">
-                            <button type="button" class="karta-tlacitko vybrat-zavod" data-id="spielberg">KOUPIT LÍSTEK</button>
-                            <a href="#detail" class="karta-odkaz vybrat-zavod" data-id="spielberg">Detail</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="sklo-karta" data-zavod="budapest">
-                    <img src="https://images.unsplash.com/photo-1504707748692-419802cf939d?auto=format&fit=crop&w=900&q=80" alt="Budapest Grand Prix">
-                    <div class="sklo-stred">
-                        <span class="karta-stitek">BUDAPEŠŤ · 31 ČERVENCE–02 SRPNA</span>
-                        <h2>VC MAĎARSKA</h2>
-                        <p class="karta-cena">od 3 800 Kč</p>
-                        <div class="karta-tlacitka">
-                            <button type="button" class="karta-tlacitko vybrat-zavod" data-id="budapest">KOUPIT LÍSTEK</button>
-                            <a href="#detail" class="karta-odkaz vybrat-zavod" data-id="budapest">Detail</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="sklo-karta" data-zavod="spa">
-                    <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?auto=format&fit=crop&w=900&q=80" alt="Spa Grand Prix">
-                    <div class="sklo-stred">
-                        <span class="karta-stitek">SPA-FRANCORCHAMPS · 17–19 ČERVENCE</span>
-                        <h2>VC BELGIE</h2>
-                        <p class="karta-cena">od 5 400 Kč</p>
-                        <div class="karta-tlacitka">
-                            <button type="button" class="karta-tlacitko vybrat-zavod" data-id="spa">KOUPIT LÍSTEK</button>
-                            <a href="#detail" class="karta-odkaz vybrat-zavod" data-id="spa">Detail</a>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </main>
-
-        <!-- Interaktivní detail závodu a výběr vstupenek -->
-        <section id="detail" class="detail-blok">
-            <div class="detail-hlavicka">
-                <div>
-                    <span class="banner-maly-text" id="detail-meta">VYBRANÝ ZÁVOD</span>
-                    <h2 id="detail-nazev">VC ITÁLIE – AUTODROMO NAZIONALE MONZA</h2>
                 </div>
-                <p id="detail-popis" class="detail-popis">
-                    Rychlé rovinky, legendární šikany a atmosféra tifosi na tribunách.
-                </p>
-            </div>
+            </details>
 
-            <form id="formular-listku" class="detail-formular">
-                <label class="form-pole">
-                    <span>Tribuna</span>
-                    <select id="vyber-tribuny">
-                        <option value="general|1.0">General Admission (základní cena)</option>
-                        <option value="tribuna|1.45">Hlavní tribuna (+45 %)</option>
-                        <option value="vip|2.4">Paddock / VIP balíček (+140 %)</option>
-                    </select>
-                </label>
+            <details id="kosik-panel" class="rozbalovaci-blok">
+                <summary id="kosik-tlacitko" class="panel-tlacitko">Košík (0)</summary>
 
-                <label class="form-pole">
-                    <span>Počet lístků</span>
-                    <input type="number" id="pocet-listku" min="1" max="10" value="2">
-                </label>
+                <div class="rozbaleny-obsah">
+                    <div class="kosik-zahlavi">
+                        <div>
+                            <h2>Košík a objednávka</h2>
+                            <p class="podtitul-sekce">Vybrané vstupenky se ukládají do prohlížeče a částka zůstává zachována.</p>
+                        </div>
+                        <button type="button" id="vyprazdnit-kosik" class="tlacitko-sekundarni">Vyprázdnit košík</button>
+                    </div>
 
-                <div class="form-souhrn">
-                    <span>Cena za výběr</span>
-                    <strong id="aktualni-cena">9 800 Kč</strong>
+                    <div id="kosik-obsah"></div>
+
+                    <div class="objednavka-panel">
+                        <div class="objednavka-hlavicka">
+                            <span class="objednavka-stitek">KROK 2 · ÚDAJE</span>
+                            <h3>Dokončení objednávky</h3>
+                        </div>
+
+                        <form id="form-objednavka" class="formular-objednavky">
+                            <div class="pole-skupina">
+                                <label for="jmeno">Jméno a příjmení</label>
+                                <input id="jmeno" type="text" name="jmeno" placeholder="např. Jan Novák" required>
+                            </div>
+
+                            <div class="pole-skupina">
+                                <label for="email">E-mailová adresa</label>
+                                <input id="email" type="email" name="email" placeholder="např. jan.novak@email.cz" required>
+                            </div>
+
+                            <div class="akce-skupina">
+                                <button type="submit" class="tlacitko-odeslat">Odeslat objednávku</button>
+                            </div>
+                        </form>
+                        <p id="potvrzeni-objednavky" class="potvrzeni-text"></p>
+                    </div>
                 </div>
+            </details>
+        </div>
+    </header>
 
-                <button type="submit" class="karta-tlacitko">PŘIDAT DO KOŠÍKU</button>
-            </form>
+    <main class="obal">
+        <section id="zavody" class="sekce">
+            <h2>Kalendář 24 závodů F1</h2>
+            <div id="mrizka-zavodu" class="mrizka-karet"></div>
         </section>
+    </main>
 
-        <!-- Banner O nás -->
-        <section id="info" class="banner-sekce">
-            <div class="banner-karta">
-                <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1400&q=80" alt="Tribuny a atmosféra F1">
-                <div class="banner-sklo-pruhy">
-                    <span class="banner-maly-text">TRIBUNE &amp; VIP PASSES</span>
-                    <h2>O NÁS</h2>
-                    <p class="banner-popis">
-                        Maturitní projekt zaměřený na přehledný nákup vstupenek na velké ceny F1, návrh relační databáze a datových toků e-shopu.
-                    </p>
-                </div>
-            </div>
-        </section>
+    <script>
+        const zavody = [
+            { id: 1,  nazev: "FORMULA 1 AUSTRALIAN GRAND PRIX",    okruh: "Melbourne",         datum: "Březen",            vlajka: "AU", cena: 4200 },
+            { id: 2,  nazev: "FORMULA 1 CHINESE GRAND PRIX",       okruh: "Šanghaj",           datum: "Březen",            vlajka: "CN", cena: 3900 },
+            { id: 3,  nazev: "FORMULA 1 JAPANESE GRAND PRIX",      okruh: "Suzuka",            datum: "Březen / Duben",    vlajka: "JP", cena: 4800 },
+            { id: 4,  nazev: "FORMULA 1 BAHRAIN GRAND PRIX",       okruh: "Sakhir",            datum: "Duben",             vlajka: "BH", cena: 3600 },
+            { id: 5,  nazev: "FORMULA 1 SAUDI ARABIAN GRAND PRIX", okruh: "Džidda",            datum: "Duben",             vlajka: "SA", cena: 4500 },
+            { id: 6,  nazev: "FORMULA 1 MIAMI GRAND PRIX",         okruh: "Miami",             datum: "Květen",            vlajka: "US", cena: 5200 },
+            { id: 7,  nazev: "FORMULA 1 CANADIAN GRAND PRIX",      okruh: "Montreal",          datum: "Květen",            vlajka: "CA", cena: 4300 },
+            { id: 8,  nazev: "FORMULA 1 MONACO GRAND PRIX",        okruh: "Monte Carlo",       datum: "Červen",            vlajka: "MC", cena: 7500 },
+            { id: 9,  nazev: "FORMULA 1 SPANISH GRAND PRIX",       okruh: "Barcelona",         datum: "Červen",            vlajka: "ES", cena: 4100 },
+            { id: 10, nazev: "FORMULA 1 AUSTRIAN GRAND PRIX",      okruh: "Spielberg",         datum: "Červen / Červenec", vlajka: "AT", cena: 4200 },
+            { id: 11, nazev: "FORMULA 1 BRITISH GRAND PRIX",       okruh: "Silverstone",       datum: "Červenec",          vlajka: "GB", cena: 5500 },
+            { id: 12, nazev: "FORMULA 1 BELGIAN GRAND PRIX",       okruh: "Spa-Francorchamps", datum: "Červenec",          vlajka: "BE", cena: 5400 },
+            { id: 13, nazev: "FORMULA 1 HUNGARIAN GRAND PRIX",     okruh: "Budapešť",          datum: "Červenec / Srpen",  vlajka: "HU", cena: 3800 },
+            { id: 14, nazev: "FORMULA 1 DUTCH GRAND PRIX",         okruh: "Zandvoort",         datum: "Srpen",             vlajka: "NL", cena: 4900 },
+            { id: 15, nazev: "FORMULA 1 ITALIAN GRAND PRIX",       okruh: "Monza",             datum: "Září",              vlajka: "IT", cena: 4900 },
+            { id: 16, nazev: "FORMULA 1 MADRID GRAND PRIX",        okruh: "Madrid",            datum: "Září",              vlajka: "ES", cena: 4700 },
+            { id: 17, nazev: "FORMULA 1 AZERBAIJAN GRAND PRIX",    okruh: "Baku",              datum: "Září",              vlajka: "AZ", cena: 4000 },
+            { id: 18, nazev: "FORMULA 1 SINGAPORE GRAND PRIX",     okruh: "Marina Bay",        datum: "Říjen",             vlajka: "SG", cena: 5300 },
+            { id: 19, nazev: "FORMULA 1 UNITED STATES GRAND PRIX", okruh: "Austin",            datum: "Říjen",             vlajka: "US", cena: 4800 },
+            { id: 20, nazev: "FORMULA 1 MEXICO CITY GRAND PRIX",   okruh: "Ciudad de México",  datum: "Říjen / Listopad",  vlajka: "MX", cena: 4600 },
+            { id: 21, nazev: "FORMULA 1 SAO PAULO GRAND PRIX",     okruh: "Interlagos",        datum: "Listopad",          vlajka: "BR", cena: 4400 },
+            { id: 22, nazev: "FORMULA 1 LAS VEGAS GRAND PRIX",     okruh: "Las Vegas",         datum: "Listopad",          vlajka: "US", cena: 6200 },
+            { id: 23, nazev: "FORMULA 1 QATAR GRAND PRIX",         okruh: "Lusail",            datum: "Listopad / Prosinec", vlajka: "QA", cena: 4100 },
+            { id: 24, nazev: "FORMULA 1 ABU DHABI GRAND PRIX",     okruh: "Yas Marina",        datum: "Prosinec",          vlajka: "AE", cena: 5100 }
+        ];
 
-        <!-- Sekce Košík + patička -->
-        <footer id="kosik" class="spodni-blok">
-            <div class="kosik-panel">
-                <div class="kosik-hlavicka">
-                    <h3>KOŠÍK A OBJEDNÁVKA</h3>
-                    <button type="button" id="vymazat-kosik" class="maly-odkaz-tlacitko">Vyprázdnit košík</button>
-                </div>
-                <div id="seznam-kosiku" class="seznam-kosiku">
-                    <p class="prazdny-kosik">Košík je zatím prázdný. Vyber závod výše a přidej vstupenky.</p>
-                </div>
-                <div class="kosik-spodek">
-                    <div>
-                        <span class="spodni-zvrazneni">CELKEM K ÚHRADĚ</span>
-                        <p id="celkova-cena-kosiku" class="celkova-cena">0 Kč</p>
-                    </div>
-                    <button type="button" id="odeslat-objednavku" class="karta-tlacitko">DOKONČIT OBJEDNÁVKU</button>
-                </div>
-                <p id="zprava-objednavky" class="zprava-objednavky" aria-live="polite"></p>
-            </div>
+        const kategorieListku = [
+            { id: "central", nazev: "Central Grandstand", nasobitel: 1.0 },
+            { id: "main",    nazev: "Main Grandstand",    nasobitel: 1.4 },
+            { id: "vip",     nazev: "VIP Paddock Club",   nasobitel: 2.5 }
+        ];
 
-            <div class="spodni-mrizka">
-                <div class="spodni-sloupec">
-                    <h3>NA CO ČEKÁŠ?</h3>
-                    <p>Otestuj výběr tribuny, sleduj změnu košíku a projdi si návrh databáze níže.</p>
+        const STORAGE_KOSIK = "cherry_gp_kosik_v1";
+        const STORAGE_UZIVATELE = "cherry_gp_uzivatele_v1";
+        const STORAGE_PRIHLASENY = "cherry_gp_prihlaseny_v1";
+
+        let kosik = [];
+        let uzivatele = [];
+        let prihlaseny = null;
+
+        try {
+            kosik = JSON.parse(localStorage.getItem(STORAGE_KOSIK) || "[]");
+            if (!Array.isArray(kosik)) kosik = [];
+        } catch (err) {
+            kosik = [];
+        }
+
+        try {
+            uzivatele = JSON.parse(localStorage.getItem(STORAGE_UZIVATELE) || "[]");
+            if (!Array.isArray(uzivatele)) uzivatele = [];
+            prihlaseny = JSON.parse(localStorage.getItem(STORAGE_PRIHLASENY) || "null");
+        } catch (err) {
+            uzivatele = [];
+            prihlaseny = null;
+        }
+
+        const formatKc = (cislo) => Number(cislo).toLocaleString("cs-CZ") + " Kč";
+
+        function ulozKosik() {
+            try {
+                localStorage.setItem(STORAGE_KOSIK, JSON.stringify(kosik));
+            } catch (err) {}
+        }
+
+        function ulozUzivatele() {
+            try {
+                localStorage.setItem(STORAGE_UZIVATELE, JSON.stringify(uzivatele));
+                localStorage.setItem(STORAGE_PRIHLASENY, JSON.stringify(prihlaseny));
+            } catch (err) {}
+        }
+
+        function aktualizujStavUzivatele() {
+            const stavEl = document.getElementById("uzivatel-stav");
+            const odhlasitBtn = document.getElementById("odhlasit-btn");
+            const authPanel = document.getElementById("auth-panel");
+            const jmenoInput = document.getElementById("jmeno");
+            const emailInput = document.getElementById("email");
+
+            if (prihlaseny) {
+                stavEl.textContent = `Přihlášen: ${prihlaseny.jmeno}`;
+                stavEl.hidden = false;
+                odhlasitBtn.hidden = false;
+                authPanel.hidden = true;
+                authPanel.open = false;
+
+                if (jmenoInput && !jmenoInput.value) jmenoInput.value = prihlaseny.jmeno;
+                if (emailInput && !emailInput.value) emailInput.value = prihlaseny.email;
+            } else {
+                stavEl.hidden = true;
+                odhlasitBtn.hidden = true;
+                authPanel.hidden = false;
+            }
+        }
+
+        const authPanelEl = document.getElementById("auth-panel");
+        const kosikPanelEl = document.getElementById("kosik-panel");
+
+        authPanelEl.addEventListener("toggle", () => {
+            if (authPanelEl.open) kosikPanelEl.open = false;
+        });
+
+        kosikPanelEl.addEventListener("toggle", () => {
+            if (kosikPanelEl.open) authPanelEl.open = false;
+        });
+
+        document.getElementById("form-registrace").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const jmeno = document.getElementById("reg-jmeno").value.trim();
+            const email = document.getElementById("reg-email").value.trim().toLowerCase();
+            const heslo = document.getElementById("reg-heslo").value;
+            const zpravaEl = document.getElementById("reg-zprava");
+
+            if (uzivatele.some((u) => u.email === email)) {
+                zpravaEl.textContent = "Tento e-mail už je zaregistrovaný.";
+                zpravaEl.className = "auth-zprava chyba";
+                return;
+            }
+
+            const novyUzivatel = { jmeno, email, heslo };
+            uzivatele.push(novyUzivatel);
+            prihlaseny = { jmeno, email };
+            ulozUzivatele();
+
+            zpravaEl.textContent = "Registrace proběhla úspěšně.";
+            zpravaEl.className = "auth-zprava uspech";
+            e.target.reset();
+            aktualizujStavUzivatele();
+        });
+
+        document.getElementById("form-prihlaseni").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value.trim().toLowerCase();
+            const heslo = document.getElementById("login-heslo").value;
+            const zpravaEl = document.getElementById("login-zprava");
+
+            const nalezeny = uzivatele.find((u) => u.email === email && u.heslo === heslo);
+            if (!nalezeny) {
+                zpravaEl.textContent = "Nesprávný e-mail nebo heslo.";
+                zpravaEl.className = "auth-zprava chyba";
+                return;
+            }
+
+            prihlaseny = { jmeno: nalezeny.jmeno, email: nalezeny.email };
+            ulozUzivatele();
+            zpravaEl.textContent = "";
+            e.target.reset();
+            aktualizujStavUzivatele();
+        });
+
+        document.getElementById("odhlasit-btn").addEventListener("click", () => {
+            prihlaseny = null;
+            ulozUzivatele();
+            document.getElementById("jmeno").value = "";
+            document.getElementById("email").value = "";
+            aktualizujStavUzivatele();
+        });
+
+        function vykresliZavody() {
+            const kontejner = document.getElementById("mrizka-zavodu");
+            kontejner.innerHTML = zavody.map((z, idx) => {
+                const round = String(idx + 1).padStart(2, "0");
+                const prvniKat = kategorieListku[0];
+                const pocatecniCena = Math.round(z.cena * prvniKat.nasobitel);
+
+                const pilulkyHtml = kategorieListku.map((kat, kIdx) => `
+                    <button type="button" class="kat-pilulka ${kIdx === 0 ? "aktivni" : ""}" data-kat-id="${kat.id}">
+                        ${kat.nazev}
+                    </button>
+                `).join("");
+
+                return `
+                    <details class="f1-karta" data-zavod-id="${z.id}">
+                        <summary class="karta-nahled">
+                            <div class="obrazek-box">
+                                <span class="vlajka">${z.vlajka}</span>
+                                <span class="zavod-stitek">ROUND ${round}</span>
+                            </div>
+                            <h3>${z.nazev}</h3>
+                            <p class="okruh">${z.okruh}</p>
+                            <p class="datum">${z.datum}</p>
+                        </summary>
+
+                        <div class="ticket-selector" data-kat="${prvniKat.id}" data-pocet="1">
+                            <div class="ticket-header">
+                                <span class="ticket-ikona">🎟</span>
+                                <h4>Select ticket type</h4>
+                            </div>
+
+                            <div class="ticket-info-box">
+                                <span>ⓘ</span>
+                                <span>No booking fees</span>
+                            </div>
+
+                            <div class="kat-pilulky-rada">
+                                ${pilulkyHtml}
+                            </div>
+
+                            <hr class="ticket-oddelovac">
+
+                            <div class="day-pass-rada">
+                                <div class="day-pass-karta aktivni">
+                                    <span>3-day</span>
+                                    <span class="day-pass-fajfka">✓</span>
+                                </div>
+                            </div>
+
+                            <hr class="ticket-oddelovac">
+
+                            <div class="kupon-karta">
+                                <div class="kupon-leva">
+                                    <div class="kupon-nazev">${prvniKat.nazev}</div>
+                                    <span class="kupon-more-info">More info</span>
+                                    <div class="kupon-cena">${formatKc(pocatecniCena)}</div>
+                                </div>
+                                <div class="kupon-prava">
+                                    <div class="pocet-ovladani">
+                                        <button type="button" class="pocet-btn minus" aria-label="Ubírat">−</button>
+                                        <span class="pocet-hodnota">1</span>
+                                        <button type="button" class="pocet-btn plus" aria-label="Přidat kus">＋</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="tlacitko-get-it">
+                                <span class="get-it-cena">${formatKc(pocatecniCena)}</span>
+                                <span class="get-it-pomlcka">—</span>
+                                <span>GET IT</span>
+                            </button>
+
+                            <div class="ticket-info-box ticket-info-spodni">
+                                <span>ⓘ</span>
+                                <span>Prices shown in CZK. 3-day pass included.</span>
+                            </div>
+
+                            <div class="ticket-paticka">Powered by <strong>cherry gp</strong></div>
+                        </div>
+                    </details>
+                `;
+            }).join("");
+
+            kontejner.querySelectorAll(".f1-karta").forEach((karta) => {
+                karta.addEventListener("toggle", () => {
+                    if (karta.open) {
+                        kontejner.querySelectorAll(".f1-karta").forEach((jinaKarta) => {
+                            if (jinaKarta !== karta) {
+                                jinaKarta.open = false;
+                            }
+                        });
+                    }
+                });
+
+                const zavodId = Number(karta.dataset.zavodId);
+                const zavod = zavody.find((item) => item.id === zavodId);
+                const selector = karta.querySelector(".ticket-selector");
+                const pilulky = selector.querySelectorAll(".kat-pilulka");
+                const nazevEl = selector.querySelector(".kupon-nazev");
+                const cenaEl = selector.querySelector(".kupon-cena");
+                const pocetEl = selector.querySelector(".pocet-hodnota");
+                const getItCenaEl = selector.querySelector(".get-it-cena");
+                const minusBtn = selector.querySelector(".minus");
+                const plusBtn = selector.querySelector(".plus");
+                const getItBtn = selector.querySelector(".tlacitko-get-it");
+
+                function aktualizujPanel() {
+                    const katId = selector.dataset.kat;
+                    const pocet = Number(selector.dataset.pocet) || 1;
+                    const kat = kategorieListku.find((k) => k.id === katId) || kategorieListku[0];
+                    const kusovaCena = Math.round(zavod.cena * kat.nasobitel);
+                    const soucet = kusovaCena * pocet;
+
+                    nazevEl.textContent = kat.nazev;
+                    cenaEl.textContent = formatKc(kusovaCena);
+                    pocetEl.textContent = String(pocet);
+                    getItCenaEl.textContent = formatKc(soucet);
+                }
+
+                pilulky.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        pilulky.forEach((b) => b.classList.remove("aktivni"));
+                        btn.classList.add("aktivni");
+                        selector.dataset.kat = btn.dataset.katId;
+                        aktualizujPanel();
+                    });
+                });
+
+                minusBtn.addEventListener("click", () => {
+                    const aktualni = Number(selector.dataset.pocet) || 1;
+                    selector.dataset.pocet = String(Math.max(1, aktualni - 1));
+                    aktualizujPanel();
+                });
+
+                plusBtn.addEventListener("click", () => {
+                    const aktualni = Number(selector.dataset.pocet) || 1;
+                    selector.dataset.pocet = String(Math.min(10, aktualni + 1));
+                    aktualizujPanel();
+                });
+
+                getItBtn.addEventListener("click", () => {
+                    const katId = selector.dataset.kat;
+                    const pocet = Math.max(1, Math.min(10, Number(selector.dataset.pocet) || 1));
+                    const kat = kategorieListku.find((k) => k.id === katId) || kategorieListku[0];
+                    const kusovaCena = Math.round(zavod.cena * kat.nasobitel);
+                    const klicTypu = `${kat.id}_3day`;
+
+                    const existujici = kosik.find((pol) => pol.zavodId === zavodId && pol.typ === klicTypu);
+                    if (existujici) {
+                        existujici.pocet = Math.min(10, existujici.pocet + pocet);
+                    } else {
+                        kosik.push({
+                            zavodId,
+                            zavod: zavod.nazev,
+                            okruh: zavod.okruh,
+                            typ: klicTypu,
+                            nazevTypu: `${kat.nazev} (3-day)`,
+                            kusovaCena,
+                            pocet
+                        });
+                    }
+
+                    ulozKosik();
+                    vykresliKosik();
+                    kosikPanelEl.open = true;
+                });
+            });
+        }
+
+        function vykresliKosik() {
+            const obsah = document.getElementById("kosik-obsah");
+            const tlacitko = document.getElementById("kosik-tlacitko");
+
+            let celkemKusu = 0;
+            let celkemKc = 0;
+            kosik.forEach((pol) => {
+                celkemKusu += pol.pocet;
+                celkemKc += pol.kusovaCena * pol.pocet;
+            });
+
+            tlacitko.textContent = `Košík (${celkemKusu})`;
+
+            if (kosik.length === 0) {
+                obsah.innerHTML = `<div class="prazdny-box"><p>Tvůj košík je zatím prázdný.</p></div>`;
+                return;
+            }
+
+            const radky = kosik.map((pol, index) => `
+                <tr>
+                    <td>
+                        <strong>${pol.zavod}</strong>
+                        <span class="tab-okruh">${pol.okruh}</span>
+                    </td>
+                    <td>${pol.nazevTypu}</td>
+                    <td>${formatKc(pol.kusovaCena)}</td>
+                    <td>${pol.pocet} ks</td>
+                    <td><strong>${formatKc(pol.kusovaCena * pol.pocet)}</strong></td>
+                    <td><button type="button" class="tlacitko-maly" data-odebrat="${index}">Odebrat</button></td>
+                </tr>
+            `).join("");
+
+            obsah.innerHTML = `
+                <div class="tabulka-obal">
+                    <table class="tabulka-kosik">
+                        <thead>
+                            <tr>
+                                <th>Závod</th>
+                                <th>Typ</th>
+                                <th>Cena / ks</th>
+                                <th>Počet</th>
+                                <th>Mezisoučet</th>
+                                <th>Akce</th>
+                            </tr>
+                        </thead>
+                        <tbody>${radky}</tbody>
+                    </table>
                 </div>
-                <div class="spodni-sloupec">
-                    <ul class="spodni-odkazy">
-                        <li><a href="#uvod">Úvod</a></li>
-                        <li><a href="#zavody">Závody</a></li>
-                        <li><a href="#detail">Výběr lístků</a></li>
-                        <li><a href="#info">O nás</a></li>
-                    </ul>
+                <div class="souhrn-rad">
+                    <span>Počet vstupenek: <strong>${celkemKusu} ks</strong></span>
+                    <span class="celkem-cena">Celkem k úhradě: <strong>${formatKc(celkemKc)}</strong></span>
                 </div>
-                <div class="spodni-sloupec">
-                    <p class="spodni-zvrazneni">MATURITNÍ PROJEKT</p>
-                    <p>HTML5 · CSS3 · JavaScript · Relační DB</p>
-                </div>
-            </div>
+            `;
 
-            <div class="velky-napis">CHERRY GP</div>
-        </footer>
+            obsah.querySelectorAll("[data-odebrat]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    kosik.splice(Number(btn.dataset.odebrat), 1);
+                    ulozKosik();
+                    vykresliKosik();
+                });
+            });
+        }
 
-    </div>
+        document.getElementById("vyprazdnit-kosik").addEventListener("click", () => {
+            kosik = [];
+            ulozKosik();
+            vykresliKosik();
+        });
 
-    <!-- Funkční plovoucí spodní navigace -->
-    <nav class="plovouci-menu" aria-label="Hlavní navigace">
-        <a href="#uvod" class="plovouci-odznak" title="Zpět na úvod">F1</a>
-        <a href="#uvod">ÚVOD</a>
-        <a href="#zavody">ZÁVODY</a>
-        <a href="#info">O NÁS</a>
-        <a href="#kosik" class="plovouci-tlacitko">KOŠÍK (<span id="pocet-v-menu">0</span>)</a>
-    </nav>
+        document.getElementById("form-objednavka").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const potvrzeni = document.getElementById("potvrzeni-objednavky");
+            if (kosik.length === 0) {
+                potvrzeni.textContent = "Nejdřív přidej alespoň jednu vstupenku do košíku.";
+                return;
+            }
+            const jmeno = document.getElementById("jmeno").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const celkemKc = kosik.reduce((sum, pol) => sum + pol.kusovaCena * pol.pocet, 0);
 
-    <script src="script.js"></script>
+            potvrzeni.textContent = `Objednávka pro ${jmeno} (${email}) na ${formatKc(celkemKc)} byla zaznamenána.`;
+            kosik = [];
+            ulozKosik();
+            vykresliKosik();
+            if (!prihlaseny) {
+                e.target.reset();
+            }
+        });
+
+        aktualizujStavUzivatele();
+        vykresliZavody();
+        vykresliKosik();
+    </script>
+
 </body>
 </html>
