@@ -27,19 +27,20 @@
 <main>
     <section class="formular">
         <h2>Vstup do cechu</h2>
+ <form action="registrace.php" method="POST">
 
-        <form>
-            <label for="jmeno">Jméno:</label>
-            <input type="text" id="jmeno" required>
+    <label for="jmeno">Jméno:</label>
+    <input type="text" id="jmeno" name="jmeno" required>
 
-            <label for="email">E-mail:</label>
-            <input type="email" id="email" required>
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" required>
 
-            <label for="heslo">Heslo:</label>
-            <input type="password" id="heslo" required>
+    <label for="heslo">Heslo:</label>
+    <input type="password" id="heslo" name="heslo" required>
 
-            <button type="submit">Registrovat se</button>
-        </form>
+    <button type="submit">Registrovat se</button>
+
+</form>
 
         <p>Už máš účet? <a href="prihlaseni.html">Přihlas se</a>.</p>
     </section>
