@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -8,31 +7,19 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<header>
-    <h1>Cech dobrodruhů</h1>
-
-    <nav>
-        <a href="index.html">Domů</a>
-        <a href="obchod.html">Obchod</a>
-        <a href="o-projektu.html">O projektu</a>
-        <a href="prihlaseni.html">Přihlášení</a>
-        <a href="registrace.html">Registrace</a>
-        <a href="košík.html">Košík</a>
-    </nav>
-</header>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 
 
 <main>
     <section class="formular">
         <h2>Přihlášení do cechu</h2>
 
-        <form>
+        <form action="prihlaseni.php" method="POST">
             <label for="email">E-mail:</label>
-            <input type="email" id="email" required>
+            <input type="email" id="email" name="email" required>
 
             <label for="heslo">Heslo:</label>
-            <input type="password" id="heslo" required>
+            <input type="password" id="heslo" name="heslo" required>
 
             <button type="submit">Přihlásit se</button>
         </form>
@@ -40,7 +27,6 @@
         <p>Nemáš účet? <a href="registrace.html">Zaregistruj se</a>.</p>
     </section>
 </main>
-
 
 <footer>
     <p>Cech dobrodruhů | Fantasy obchod</p>
