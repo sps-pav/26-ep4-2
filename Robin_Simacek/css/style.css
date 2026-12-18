@@ -138,3 +138,29 @@ footer {
 .formular a:hover {
     text-decoration: underline;
 }
+.stav-prihlaseni {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 15px;
+    color: #f3e9d2;
+}
+
+.tlacitko-odhlaseni {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #8b2635;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border: 1px solid #a83848;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.tlacitko-odhlaseni:hover {
+    background-color: #a83848;
+    transform: translateY(-1px);
+}
+
