@@ -1,4 +1,5 @@
 <?php
+// Bezpečné odhlášení uživatele (vyčištění session, smazání cookie a přesměrování)
 session_start();
 
 $_SESSION = [];
