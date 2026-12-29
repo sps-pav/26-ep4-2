@@ -1,184 +1,38 @@
-<?xml version="1.0" encoding="utf-8"?>
-<mxfile host="app.diagrams.net" modified="2026-12-29T18:00:00.000Z" agent="Gemini" version="24.7.17" type="device">
-  <diagram name="Registrace a přihlášení" id="registrace-a-prihlaseni">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="seven-table-db" name="ER diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="827" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="a" value="START" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="490" y="20" width="100" height="45" as="geometry"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="r" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="role&lt;hr/&gt;PK | id_role INTEGER&lt;br/&gt;   | nazev TEXT UNIQUE NOT NULL" vertex="1">
+          <mxGeometry height="110" width="260" x="40" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="b" value="Uživatel otevře registraci / přihlášení" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="440" y="95" width="200" height="60" as="geometry"/>
+        <mxCell id="u" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="uzivatele&lt;hr/&gt;PK | id_uzivatele INTEGER&lt;br/&gt;FK | id_role INTEGER NOT NULL DEFAULT 1&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(ON DELETE RESTRICT)&lt;br/&gt;   | jmeno TEXT NOT NULL&lt;br/&gt;   | email TEXT UNIQUE NOT NULL&lt;br/&gt;   | heslo_hash TEXT NOT NULL" vertex="1">
+          <mxGeometry height="190" width="310" x="40" y="210" as="geometry" />
         </mxCell>
-        <mxCell id="c" value="Vyplní a odešle POST formulář" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="440" y="185" width="200" height="60" as="geometry"/>
+        <mxCell id="k" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="kategorie&lt;hr/&gt;PK | id_kategorie INTEGER&lt;br/&gt;   | nazev TEXT UNIQUE NOT NULL&lt;br/&gt;   | popis TEXT NULL" vertex="1">
+          <mxGeometry height="130" width="290" x="420" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="d" value="PHP validuje údaje (email, délka hesla)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="430" y="275" width="220" height="60" as="geometry"/>
+        <mxCell id="p" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="produkty&lt;hr/&gt;PK | id_produktu INTEGER&lt;br/&gt;FK | id_kategorie INTEGER NOT NULL&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(ON DELETE RESTRICT)&lt;br/&gt;   | nazev TEXT NOT NULL&lt;br/&gt;   | popis TEXT NULL&lt;br/&gt;   | cena INTEGER NOT NULL CHECK (cena &amp;gt;= 0)&lt;br/&gt;   | obrazek TEXT NULL&lt;br/&gt;   | pocet_skladem INTEGER NOT NULL DEFAULT 0 CHECK (pocet_skladem &amp;gt;= 0)" vertex="1">
+          <mxGeometry height="240" width="360" x="780" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="e" value="Jsou údaje platné?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="470" y="370" width="140" height="90" as="geometry"/>
+        <mxCell id="c" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="kosik&lt;hr/&gt;PK | id_kosiku INTEGER&lt;br/&gt;FK | id_uzivatele INTEGER NOT NULL (CASCADE)&lt;br/&gt;FK | id_produktu INTEGER NOT NULL (CASCADE)&lt;br/&gt;   | mnozstvi INTEGER NOT NULL DEFAULT 1 CHECK (mnozstvi &amp;gt; 0)&lt;br/&gt;   | UNIQUE (id_uzivatele, id_produktu)" vertex="1">
+          <mxGeometry height="190" width="330" x="40" y="470" as="geometry" />
         </mxCell>
-        <mxCell id="f" value="Zobrazí chybovou zprávu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="160" y="385" width="190" height="60" as="geometry"/>
+        <mxCell id="o" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="objednavky&lt;hr/&gt;PK | id_objednavky INTEGER&lt;br/&gt;FK | id_uzivatele INTEGER NOT NULL (RESTRICT)&lt;br/&gt;   | datum TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP&lt;br/&gt;   | celkova_cena INTEGER NOT NULL DEFAULT 0 CHECK (celkova_cena &amp;gt;= 0)&lt;br/&gt;   | stav TEXT NOT NULL DEFAULT &apos;nova&apos; CHECK (stav IN (...))&lt;br/&gt;   | sklad_odecten INTEGER NOT NULL DEFAULT 0" vertex="1">
+          <mxGeometry height="230" width="340" x="415" y="450" as="geometry" />
         </mxCell>
-        <mxCell id="g" value="Registrace: password_hash + INSERT (role 1)&#xa;Přihlášení: password_verify + regenerace session" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="405" y="500" width="270" height="70" as="geometry"/>
+        <mxCell id="po" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;fontSize=13;" value="polozky_objednavky&lt;hr/&gt;PK | id_polozky INTEGER&lt;br/&gt;FK | id_objednavky INTEGER NOT NULL (CASCADE)&lt;br/&gt;FK | id_produktu INTEGER NOT NULL (RESTRICT)&lt;br/&gt;   | mnozstvi INTEGER NOT NULL CHECK (mnozstvi &amp;gt; 0)&lt;br/&gt;   | cena_v_dobe_objednavky INTEGER NOT NULL CHECK (cena_v_dobe_objednavky &amp;gt;= 0)" vertex="1">
+          <mxGeometry height="210" width="360" x="780" y="450" as="geometry" />
         </mxCell>
-        <mxCell id="h" value="SQLite – tabulka uzivatele" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="455" y="605" width="170" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="i" value="Přesměrování: admin.php (role 2) / index.php (role 1)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="415" y="715" width="250" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e5" value="NE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="e" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e7" value="ANO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="e" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="g" target="h"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="h" target="i"><mxGeometry relative="1" as="geometry"/></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="Zobrazení katalogu" id="zobrazeni-katalogu">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="a" value="START" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="490" y="20" width="100" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="b" value="Zákazník otevře obchod.php (GET: q, kategorie, razeni)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="415" y="95" width="250" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="c" value="PRAGMA table_info(produkty) + sestavení parametrizovaného SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="405" y="185" width="270" height="65" as="geometry"/>
-        </mxCell>
-        <mxCell id="d" value="SQLite – produkty a kategorie" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="455" y="285" width="170" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="e" value="PHP vykreslí karty produktů, sklad a cenu v Kč" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="425" y="395" width="230" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="g" value="Zákazník vidí katalog (nebo přejde na produkt.php)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="420" y="495" width="240" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="e" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="Košík a objednávka" id="kosik-a-objednavka">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="a" value="START" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="490" y="20" width="100" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="b" value="Požadavek na kosik.php nebo objednavka.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="425" y="90" width="230" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="f" value="Je uživatel přihlášen?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="470" y="175" width="140" height="90" as="geometry"/>
-        </mxCell>
-        <mxCell id="g" value="Přesměrování na prihlaseni_form.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="150" y="190" width="210" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="c" value="Správa košíku (UPSERT / úprava / odebrání + PRG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="420" y="300" width="240" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="d" value="SQLite – tabulka kosik" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="455" y="390" width="170" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="h" value="Transakce: kontrola skladu a výpočet ceny" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="425" y="500" width="230" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="i" value="Sklad dostačuje?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="470" y="590" width="140" height="90" as="geometry"/>
-        </mxCell>
-        <mxCell id="err" value="ROLLBACK + chybová hláška" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="170" y="605" width="200" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="j" value="INSERT objednavky (sklad_odecten=1), polozky_objednavky (historická cena), odečet skladu, smazání košíku" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="690" y="600" width="320" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="k" value="COMMIT – SQLite (objednavky, polozky_objednavky, produkty)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="740" y="715" width="220" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="l" value="Potvrzení a historie objednávek" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="750" y="825" width="200" height="55" as="geometry"/>
-        </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e3" value="NE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e4" value="ANO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="h"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="h" target="i"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e8" value="NE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="i" target="err"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e9" value="ANO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="i" target="j"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="j" target="k"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="k" target="l"><mxGeometry relative="1" as="geometry"/></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="Administrace" id="administrace">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="a" value="START" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="490" y="20" width="100" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="b" value="Požadavek na admin.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="440" y="95" width="200" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="d" value="id_role === 2 (admin)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="465" y="185" width="150" height="90" as="geometry"/>
-        </mxCell>
-        <mxCell id="e" value="HTTP 403 – Přístup odepřen" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="200" width="200" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="csrf" value="Ověření CSRF tokenu (hash_equals)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="425" y="310" width="230" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="f" value="Statistiky (tržby, TOP produkty) + přehled (v_prehled_objednavek)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="395" y="405" width="290" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="g" value="CRUD produktů (přidat, upravit, smazat / skrýt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="180" y="520" width="220" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="h" value="Změna stavu objednávky + vrácení / odečet skladu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="680" y="520" width="240" height="60" as="geometry"/>
-        </mxCell>
-        <mxCell id="i" value="SQLite – produkty" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="200" y="635" width="180" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="j" value="SQLite – objednavky a produkty" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="700" y="635" width="200" height="75" as="geometry"/>
-        </mxCell>
-        <mxCell id="k" value="Konec" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="490" y="765" width="100" height="50" as="geometry"/>
-        </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e3" value="NE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e4" value="ANO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="csrf"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="csrf" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="h"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="g" target="i"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="h" target="j"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="i" target="k"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="j" target="k"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="r" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="u" value="1 : N"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c" value="1 : N"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c" value="1 : N"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="860" y="340" /><mxPoint x="270" y="340" /></Array></mxGeometry></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="p" value="1 : N"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="o" value="1 : N"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="580" y="290" /></Array></mxGeometry></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="o" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="po" value="1 : N"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" target="po" value="1 : N"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="960" y="360" /><mxPoint x="960" y="360" /></Array></mxGeometry></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
