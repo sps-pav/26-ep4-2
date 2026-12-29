@@ -1,166 +1,302 @@
-/* Základ stránky */
-body {
-    margin: 0;
-    background-color: #ead9b8;
-    color: #38271c;
-    font-family: Georgia, serif;
+/* ==========================================================================
+   HLAVNÍ STYLOPIS – CECH DOBRODRUHŮ
+   ========================================================================== */
+
+/* Globální CSS proměnné (barvy, rámečky, stavy) dostupné na celé stránce */
+:root {
+    --bg-body: #e8d8b7;                       /* Barva pozadí celé stránky (pergamen) */
+    --bg-card: #f4e7cb;                       /* Světlejší pozadí karet a formulářů */
+    --bg-header: #2b1d12;                     /* Tmavě hnědé pozadí hlavičky a patičky */
+    --bg-button: #543720;                     /* Základní barva tlačítek a odkazů */
+    --bg-button-hover: #3c2615;               /* Tmavší odstín tlačítka po najetí myší */
+    --border-gold: #b6986c;                   /* Zlatohnědý rámeček karet, tabulek a vstupů */
+    --border-dark: #5a3e28;                   /* Tmavý rámeček hlavičky, patičky a tlačítek */
+    --text-main: #2d1e12;                     /* Hlavní barva textu (tmavě hnědá) */
+    --text-muted: #5c4531;                    /* Tlumená barva vedlejšího textu */
+    --nav-text: #e6cfa0;                      /* Barva odkazů v navigaci */
+    --nav-brand: #f3dfb6;                     /* Barva názvu webu (loga) v hlavičce */
+    --nav-active-bg: rgba(243, 223, 182, 0.16); /* Průsvitné zvýraznění aktivní položky menu */
+    --error-bg: #f6d8d2;                      /* Světle červené pozadí chybových hlášek */
+    --error-border: #9e3b2b;                  /* Tmavě červený levý pruh u chyb */
+    --ok-bg: #dcead5;                         /* Světle zelené pozadí úspěšných hlášek */
+    --ok-border: #3d6b35;                     /* Tmavě zelený levý pruh u úspěchu */
 }
 
-/* Hlavička */
-header {
-    background-color: #30231b;
-    color: #e8c98e;
-    padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    margin-top: 0;
-}
-
-/* Navigace */
-nav a {
-    color: #e8c98e;
-    text-decoration: none;
-    margin: 10px;
-}
-
-nav a:hover {
-    color: white;
-}
-
-/* Hlavní obsah */
-main {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-/* Úvodní část */
-.uvod {
-    text-align: center;
-    padding: 70px 20px;
-    background-color: #d5bd93;
-    border: 2px solid #927044;
-}
-
-/* Odkaz jako tlačítko */
-.tlacitko {
-    display: inline-block;
-    background-color: #604329;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    margin-top: 15px;
-}
-
-/* Karty produktů a kategorií */
-.karty {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.karta {
-    background-color: #f5e9d1;
-    border: 1px solid #b69a6a;
-    padding: 15px;
-    width: 250px;
-    text-align: center;
-}
-
-.karta img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-/* Patička */
-footer {
-    background-color: #30231b;
-    color: #e8c98e;
-    text-align: center;
-    padding: 15px;
-}
-
-/* Přihlašovací a registrační formuláře */
-.formular {
-    max-width: 400px;
-    margin: 40px auto;
-    padding: 30px;
-    background-color: #f5e9d1;
-    border: 1px solid #b69a6a;
-    text-align: center;
-}
-
-.formular h2 {
-    margin-top: 0;
-    color: #604329;
-}
-
-.formular form {
-    text-align: left;
-}
-
-.formular label {
-    display: block;
-    margin-top: 15px;
-}
-
-.formular input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
+/* Sjednocení výpočtu šířky prvků (border-box zahrnuje padding i border do šířky) */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    border: 1px solid #b69a6a;
-    background-color: #fffaf0;
 }
 
-.formular button {
-    width: 100%;
-    margin-top: 25px;
-    padding: 12px;
-    background-color: #604329;
-    color: white;
-    border: none;
-    cursor: pointer;
+/* Základní nastavení těla stránky: sticky footer pomocí flexboxu */
+body {
+    margin: 0;                                /* Odstraní výchozí okraje prohlížeče */
+    min-height: 100vh;                        /* Minimální výška přes celé okno prohlížeče */
+    display: flex;                            /* Zapne flexbox rozvržení */
+    flex-direction: column;                   /* Řadí hlavičku, main a patičku pod sebe */
+    background-color: var(--bg-body);         /* Aplikuje pergamenové pozadí */
+    color: var(--text-main);                  /* Aplikuje hlavní barvu textu */
+    font-family: Georgia, "Times New Roman", serif; /* Patkové fantasy písmo */
+    line-height: 1.5;                         /* Příjemná výška řádku pro čtení */
 }
 
-.formular button:hover {
-    background-color: #38271c;
+/* ==========================================================================
+   HLAVIČKA A HLAVNÍ NAVIGACE
+   ========================================================================== */
+
+/* Horní lišta webu */
+.site-header {
+    background-color: var(--bg-header);       /* Tmavě hnědé pozadí */
+    border-bottom: 2px solid var(--border-dark); /* Spodní oddělovací linka */
 }
 
-.formular a {
-    color: #604329;
-    text-decoration: none;
+/* Vnitřní kontejner hlavičky s omezenou maximální šířkou */
+.header-inner {
+    max-width: 1180px;                        /* Maximální šířka obsahu v hlavičce */
+    margin: 0 auto;                           /* Vycentrování kontejneru na střed */
+    padding: 0 20px;                          /* Vnitřní vodorovné odsazení */
+    min-height: 60px;                         /* Minimální výška hlavičky */
+    display: flex;                            /* Flexbox pro zarovnání loga a menu vedle sebe */
+    align-items: center;                      /* Svislé vycentrování na střed */
+    justify-content: space-between;           /* Logo vlevo, navigace vpravo */
+    gap: 24px;                                /* Mezera mezi logem a navigací */
 }
 
-.formular a:hover {
-    text-decoration: underline;
-}
-.stav-prihlaseni {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: 15px;
-    color: #f3e9d2;
+/* Textové logo "Cech dobrodruhů" */
+.brand {
+    color: var(--nav-brand);                  /* Světlá zlatavá barva */
+    font-size: 1.2rem;                        /* Větší velikost písma */
+    font-weight: 700;                         /* Tučné písmo */
+    letter-spacing: 0.03em;                   /* Lehké rozestření písmen */
+    white-space: nowrap;                      /* Zabrání zalomení názvu na dva řádky */
 }
 
-.tlacitko-odhlaseni {
-    display: inline-block;
-    padding: 6px 14px;
-    background-color: #8b2635;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: bold;
-    border: 1px solid #a83848;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+/* Kontejner navigačních odkazů */
+.main-nav {
+    display: flex;                            /* Položky menu vedle sebe */
+    align-items: center;                      /* Svislé vycentrování */
+    flex-wrap: wrap;                          /* Na užších obrazovkách povolí zalomení */
+    gap: 10px;                                /* Mezery mezi odkazy */
 }
 
-.tlacitko-odhlaseni:hover {
-    background-color: #a83848;
-    transform: translateY(-1px);
+/* Společný styl odkazů a jména přihlášeného uživatele v navigaci */
+.main-nav a,
+.main-nav .nav-user {
+    color: var(--nav-text);                   /* Světlá barva textu */
+    text-decoration: none;                    /* Odstraní podtržení odkazů */
+    white-space: nowrap;                      /* Nezalomí text odkazu */
+    padding: 6px 10px;                        /* Klikací prostor kolem textu */
+    border-radius: 4px;                       /* Jemné zaoblení rohů */
+    font-size: 0.98rem;                       /* Lehce upravená velikost písma */
 }
 
+/* Zvýraznění jména přihlášeného uživatele */
+.main-nav .nav-user {
+    color: var(--nav-brand);                  /* O něco světlejší barva */
+    opacity: 0.9;                             /* Jemná průhlednost */
+}
+
+/* Efekt po najetí myší na odkaz nebo pro aktivní stránku */
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: var(--nav-active-bg);   /* Průsvitné světlé pozadí */
+    color: #fff6e0;                           /* Velmi světlý text */
+    outline: 1px solid rgba(243, 223, 182, 0.35); /* Jemné orámování */
+}
+
+/* ==========================================================================
+   HLAVNÍ OBSAH A KARTY
+   ========================================================================== */
+
+/* Hlavní obsahová oblast mezi hlavičkou a patičkou */
+main {
+    flex: 1 0 auto;                           /* Roztáhne se a zatlačí patičku dolů */
+    width: 100%;                              /* Plná šířka dostupného prostoru */
+    max-width: 1100px;                        /* Maximální šířka čtecí zóny */
+    margin: 32px auto;                        /* Svislý odstup 32px a vycentrování */
+    padding: 0 20px;                          /* Vnitřní okraje pro mobily */
+    display: flex;                            /* Flexbox pro skládání sekcí pod sebe */
+    flex-direction: column;                   /* Sekce pod sebou */
+    gap: 24px;                                /* Mezery mezi jednotlivými sekcemi */
+}
+
+/* Společný styl obsahových karet (.uvod) a formulářových boxů (.formular) */
+.uvod,
+.formular {
+    background-color: var(--bg-card);         /* Pergamenové pozadí karty */
+    border: 1px solid var(--border-gold);     /* Tenký zlatohnědý rámeček */
+    padding: 28px 32px;                       /* Vnitřní odsazení obsahu */
+    box-shadow: 0 4px 14px rgba(43, 29, 18, 0.08); /* Jemný stín pod kartou */
+}
+
+/* Užší vycentrovaný box pro formuláře (přihlášení, registrace, admin) */
+.formular {
+    max-width: 560px;                         /* Maximální šířka formuláře */
+    width: 100%;                              /* Přizpůsobí se na menších displejích */
+    margin: 0 auto;                           /* Vycentrování doprostřed */
+}
+
+/* Nadpisy všech úrovní */
+h1, h2, h3 {
+    margin-top: 0;                            /* Odstraní horní mezeru uvnitř karet */
+    color: var(--bg-header);                  /* Tmavě hnědá barva nadpisů */
+}
+
+/* Základní barva odkazů v obsahu */
+a {
+    color: var(--bg-button);
+}
+
+/* Ztmavení odkazu po najetí myší */
+a:hover {
+    color: var(--bg-button-hover);
+}
+
+/* ==========================================================================
+   FORMULÁŘE A TLAČÍTKA
+   ========================================================================== */
+
+/* Skládání prvků formuláře pod sebe */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;                                /* Mezera mezi popisky a poli */
+}
+
+/* Popisky formulářových polí */
+label {
+    font-weight: 600;                         /* Polotučné písmo */
+    margin-top: 6px;                          /* Malý odstup shora */
+}
+
+/* Společný styl všech textových vstupů, čísel, textarey a roletového menu */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;                              /* Pole přes celou šířku kontejneru */
+    padding: 10px 12px;                       /* Pohodlné vnitřní odsazení */
+    border: 1px solid var(--border-gold);     /* Rámeček ladící s kartami */
+    background-color: #fffaf0;                /* Velmi světlé krémové pozadí pole */
+    color: var(--text-main);                  /* Barva zadávaného textu */
+    font-family: inherit;                     /* Převezme písmo ze stránky */
+    font-size: 1rem;                          /* Standardní velikost písma */
+}
+
+/* Zvýraznění aktivního pole při psaní nebo navigaci klávesnicí */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--border-dark);    /* Výraznější obrys */
+    outline-offset: 1px;                      /* Mírný odstup obrysu */
+}
+
+/* Styl tlačítek a odkazů vypadajících jako tlačítko (.btn) */
+button,
+.btn {
+    margin-top: 10px;                         /* Odstup od pole nad tlačítkem */
+    padding: 11px 18px;                       /* Vnitřní výplň tlačítka */
+    border: 1px solid var(--border-dark);     /* Tmavý rámeček */
+    background-color: var(--bg-button);       /* Tmavě hnědé pozadí */
+    color: #fff6e0;                           /* Světlý text */
+    font-family: inherit;                     /* Stejné písmo jako web */
+    font-size: 1rem;                          /* Čitelná velikost */
+    cursor: pointer;                          /* Změní kurzor na ručičku */
+    text-decoration: none;                    /* Bez podtržení u .btn odkazů */
+    display: inline-block;                    /* Umožní nastavit padding i u <a> */
+    text-align: center;                       /* Zarovnání textu na střed */
+}
+
+/* Efekt najetí myší na tlačítko */
+button:hover,
+.btn:hover {
+    background-color: var(--bg-button-hover); /* Ztmavení tlačítka */
+}
+
+/* ==========================================================================
+   STAVOVÉ HLÁŠKY (CHYBA / ÚSPĚCH)
+   ========================================================================== */
+
+/* Chybové oznámení */
+.zprava-chyba {
+    background-color: var(--error-bg);        /* Světle červené pozadí */
+    border-left: 4px solid var(--error-border); /* Tlustý červený pruh vlevo */
+    padding: 10px 14px;                       /* Vnitřní odsazení */
+    margin: 12px 0;                           /* Svislé mezery */
+}
+
+/* Úspěšné oznámení */
+.zprava-ok {
+    background-color: var(--ok-bg);           /* Světle zelené pozadí */
+    border-left: 4px solid var(--ok-border);  /* Tlustý zelený pruh vlevo */
+    padding: 10px 14px;                       /* Vnitřní odsazení */
+    margin: 12px 0;                           /* Svislé mezery */
+}
+
+/* ==========================================================================
+   TABULKY (ADMIN, KOŠÍK, OBJEDNÁVKY, TESTY)
+   ========================================================================== */
+
+/* Základní styl datových tabulek */
+table {
+    width: 100%;                              /* Roztáhne tabulku na celou šířku karty */
+    border-collapse: collapse;                /* Sloučí dvojité rámečky buněk do jedné linky */
+    background-color: #fffaf0;                /* Světlé pozadí buněk */
+    margin-top: 12px;                         /* Odstup od nadpisu */
+}
+
+/* Společný styl hlavičkových (th) a datových (td) buněk */
+th,
+td {
+    border: 1px solid var(--border-gold);     /* Tenké mřížkování */
+    padding: 9px 12px;                        /* Vnitřní mezery v buňkách */
+    text-align: left;                         /* Zarovnání textu vlevo */
+}
+
+/* Odlišení hlavičkového řádku tabulky */
+th {
+    background-color: #e8d5b0;                /* Tmavší pergamenové pozadí */
+    color: var(--bg-header);                  /* Tmavý kontrastní text */
+}
+
+/* ==========================================================================
+   PATIČKA
+   ========================================================================== */
+
+/* Spodní lišta webu */
+footer {
+    background-color: var(--bg-header);       /* Stejná barva jako hlavička */
+    color: var(--nav-text);                   /* Světlý text */
+    text-align: center;                       /* Vycentrování textu */
+    padding: 14px 20px;                       /* Vnitřní odsazení */
+    border-top: 2px solid var(--border-dark); /* Horní oddělovací linka */
+    font-size: 0.92rem;                       /* O něco menší písmo */
+}
+
+/* Zruší výchozí okraj odstavce uvnitř patičky */
+footer p {
+    margin: 0;
+}
+
+/* ==========================================================================
+   RESPONZIVITA (MOBILY A TABLETY DO 768 PX)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* V hlavičce se logo a menu poskládají pod sebe */
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    /* Zmenšení vnitřního odsazení karet na menších displejích */
+    .uvod,
+    .formular {
+        padding: 20px;
+    }
+}
