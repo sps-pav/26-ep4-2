@@ -1,0 +1,50 @@
+
+stranky maturyta/
+|
+├── index.html                  - hlavní stránka obchodu
+├── woman.html                  - přehled dámské módy
+├── man.html                    - přehled pánské módy
+├── accessories.html            - přehled doplňků
+|
+├── woman-category.html         - dámské kategorické stránky
+├── man-category.html           - pánské kategorické stránky
+├── accessory-category.html     - kategorické stránky doplňků
+|
+├── search.html                 - výsledky vyhledávání
+├── cart.html                   - nákupní košík
+├── favorites.html              - oblíbené produkty
+├── account.html                - registrace, přihlášení a profil
+├── orders.html                 - historie objednávek
+|
+├── css/
+│   └── style.css               - vzhled celé stránky
+|
+├── js/
+│   └── script.js               - filtry, vyhledávání, košík,
+│                               oblíbené, uživatelé a objednávky
+|
+├── php/
+│   ├── db.php                  - připojení k databázi
+│   ├── products.php            - načtení produktů
+│   └── cart.php                - starší PHP košík
+|
+└── database/
+    ├── elegance.db             - SQLite databáze
+    └── database.sql            - struktura databáze
+
+Hlavní funkce webu:
+- horní vysouvací menu s kategoriemi
+- dámské, pánské a doplňkové podstránky
+- filtrování podle kategorií, barvy a ceny
+- okamžité našeptávání při vyhledávání
+- přidání produktů do košíku
+- změna počtu kusů a celková cena košíku
+- oblíbené produkty uložené v prohlížeči
+- registrace a přihlášení uživatelů
+- vlastní košík a oblíbené položky podle uživatele
+- vytvoření objednávky a vlastní historie objednávek
+
+Vytvoření databáze:
+- SQLite databáze obsahuje tabulky categories, products,
+  product_images, sizes, product_sizes, users, orders
+  a order_items

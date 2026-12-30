@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | Účet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-top">
+        <form class="header-search" action="search.html" method="get" role="search">
+            <button type="submit" aria-label="Vyhledat">⌕</button>
+            <input type="search" name="q" placeholder="Hledat" aria-label="Vyhledat produkty">
+            <div class="search-suggestions" aria-label="Návrhy vyhledávání"></div>
+        </form>
+        <a href="index.html" class="logo">ÉLÉGANCE</a>
+        <div class="header-actions">
+            <a href="account.html" class="account-link">Účet</a>
+            <a href="favorites.html" class="favorites-link">♡ Oblíbené (<span class="favorites-count">0</span>)</a>
+            <a href="cart.html" class="cart-link">Košík (<span class="cart-count">0</span>)</a>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="nav-item"><a href="woman.html">ŽENA</a></div>
+        <div class="nav-item"><a href="man.html">MUŽ</a></div>
+        <div class="nav-item"><a href="accessories.html">DOPLŇKY</a></div>
+        <div class="nav-item"><a href="index.html#onas">O NÁS</a></div>
+    </nav>
+</header>
+
+<main class="account-page">
+    <section class="auth-card" id="auth-card">
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="login">Přihlášení</button>
+            <button type="button" class="auth-tab" data-auth-tab="register">Registrace</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <h1>Přihlášení</h1>
+            <label for="login-email">E-mail</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+            <label for="login-password">Heslo</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+            <p id="login-message" class="auth-message" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Přihlásit se</button>
+        </form>
+
+        <form id="register-form" class="auth-form" hidden>
+            <h1>Registrace</h1>
+            <label for="register-name">Jméno</label>
+            <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" required>
+            <label for="register-email">E-mail</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required>
+            <label for="register-password">Heslo</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+            <p id="register-message" class="auth-message" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Vytvořit účet</button>
+        </form>
+    </section>
+
+    <section class="auth-card" id="account-profile" hidden>
+        <h1>Můj účet</h1>
+        <p id="profile-name"></p>
+        <p id="profile-email"></p>
+        <a href="orders.html" class="account-orders-link">Zobrazit moje objednávky</a>
+        <button type="button" class="auth-submit" id="logout-button">Odhlásit se</button>
+    </section>
+</main>
+
+<footer>
+    <h2>ÉLÉGANCE</h2>
+    <p>Společenská móda s elegancí.</p>
+    <p>© 2026 ÉLÉGANCE</p>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

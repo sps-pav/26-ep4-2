@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+
+    <!-- Základní nastavení stránky -->
+    <!-- Nastavení českého kódování. -->
+    <meta charset="UTF-8">
+    <!-- Nastavení mobilního a responzivního zobrazení. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Název stránky -->
+    <title>ÉLÉGANCE | Pánská móda</title>
+
+    <!-- Připojení CSS -->
+    <!-- Sdílený vzhled stránky z CSS souboru. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Použitá písma -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- HLAVIČKA A NAVIGAČNÍ MENU -->
+<header class="site-header">
+
+    <!-- Horní řádek -->
+    <div class="header-top">
+
+        <form class="header-search" action="search.html" method="get" role="search">
+            <button type="submit" aria-label="Vyhledat">⌕</button>
+            <input type="search" name="q" placeholder="Hledat" aria-label="Vyhledat produkty">
+            <div class="search-suggestions" aria-label="Návrhy vyhledávání"></div>
+        </form>
+
+        <!-- Logo -->
+        <a href="index.html" class="logo">ÉLÉGANCE</a>
+
+        <!-- Uživatelské funkce -->
+        <div class="header-actions">
+            <a href="account.html" class="account-link">Účet</a>
+            <a href="favorites.html" class="favorites-link">♡ Oblíbené (<span class="favorites-count">0</span>)</a>
+            <a href="cart.html" class="cart-link">Košík (<span class="cart-count">0</span>)</a>
+        </div>
+
+    </div>
+
+    <!-- Hlavní navigace -->
+    <nav class="main-nav">
+
+        <!-- ŽENA -->
+        <div class="nav-item">
+            <a href="woman.html">ŽENA</a>
+
+            <div class="mega-menu">
+
+                <div class="menu-column">
+                    <h3>OBLEČENÍ</h3>
+                    <a href="woman-category.html?category=Šaty">Šaty</a>
+                    <a href="woman-category.html?category=Šaty">Společenské šaty</a>
+                    <a href="woman-category.html?category=Sukně">Sukně</a>
+                    <a href="woman-category.html?category=Kalhoty">Kalhoty</a>
+                    <a href="woman-category.html?category=Košile%20a%20halenky">Košile a halenky</a>
+                    <a href="woman-category.html?category=Saka%20a%20kostýmy">Saka a kostýmy</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>OBUV</h3>
+                    <a href="woman-category.html?category=Společenská%20obuv">Lodičky</a>
+                    <a href="woman-category.html?category=Společenská%20obuv">Sandály</a>
+                    <a href="woman-category.html?category=Společenská%20obuv">Baleríny</a>
+                    <a href="woman-category.html?category=Společenská%20obuv">Kozačky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>DOPLŇKY</h3>
+                    <a href="accessory-category.html?category=kabelky">Kabelky</a>
+                    <a href="accessory-category.html?category=sperky">Šperky</a>
+                    <a href="accessory-category.html?category=pasky">Pásky</a>
+                    <a href="accessory-category.html">Šátky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>KOLEKCE</h3>
+                    <a href="woman.html">Novinky</a>
+                    <a href="woman.html">Plesová sezóna</a>
+                    <a href="woman.html">Svatby</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MUŽ -->
+        <div class="nav-item">
+            <a href="man.html">MUŽ</a>
+
+            <div class="mega-menu">
+
+                <div class="menu-column">
+                    <h3>OBLEČENÍ</h3>
+                    <a href="man-category.html?category=Obleky">Obleky</a>
+                    <a href="man-category.html?category=Košile">Košile</a>
+                    <a href="man-category.html?category=Kalhoty">Kalhoty</a>
+                    <a href="man-category.html?category=Saka">Saka</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>OBUV</h3>
+                    <a href="man-category.html?category=Společenská%20obuv">Společenské boty</a>
+                    <a href="man-category.html?category=Společenská%20obuv">Polobotky</a>
+                    <a href="man-category.html?category=Společenská%20obuv">Mokasíny</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>DOPLŇKY</h3>
+                    <a href="accessory-category.html?category=kravaty">Kravaty</a>
+                    <a href="accessory-category.html?category=motylky">Motýlky</a>
+                    <a href="accessory-category.html?category=pasky">Pásky</a>
+                    <a href="accessory-category.html?category=hodinky">Hodinky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>KOLEKCE</h3>
+                    <a href="man.html">Novinky</a>
+                    <a href="man.html">Společenská móda</a>
+                    <a href="man.html">Svatby</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DOPLŇKY -->
+        <div class="nav-item">
+            <a href="accessories.html">DOPLŇKY</a>
+        </div>
+
+        <!-- NOVINKY -->
+        <div class="nav-item">
+            <a href="#">NOVINKY</a>
+        </div>
+
+        <!-- NÁVRHÁŘ -->
+        <div class="nav-item">
+            <a href="designer.html">NÁVRHÁŘ</a>
+        </div>
+
+        <!-- O NÁS -->
+        <div class="nav-item">
+            <a href="index.html#onas">O NÁS</a>
+        </div>
+
+        <!-- DOMŮ -->
+        <div class="nav-item">
+            <a href="index.html">DOMŮ</a>
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- ÚVODNÍ ČÁST PÁNSKÉ MÓDY -->
+<section class="man-hero">
+
+    <div class="man-hero-content">
+
+        <h1>Pánská móda</h1>
+
+        <p>
+            Styl a elegance pro každého moderního muže.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- KATEGORIE PÁNSKÉHO OBLEČENÍ -->
+<section class="man-categories">
+
+    <h2 class="section-title">Objevte pánskou kolekci</h2>
+
+    <p class="section-description">
+        Vyberte si oblečení pro každou výjimečnou příležitost.
+    </p>
+
+    <div class="man-category-container">
+
+        <!-- OBLEKY -->
+        <div class="man-category" id="obleky">
+
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=700"
+            alt="Pánský společenský oblek">
+
+            <h3>Obleky</h3>
+
+            <!-- Odkaz otevře samostatnou stránku obleků. -->
+            <a href="man-category.html?category=Obleky">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- KOŠILE -->
+        <div class="man-category" id="kosile">
+
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700"
+            alt="Pánská košile">
+
+            <h3>Košile</h3>
+
+            <a href="man-category.html?category=Košile">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- KALHOTY -->
+        <div class="man-category" id="kalhoty">
+
+            <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=700"
+            alt="Pánské kalhoty">
+
+            <h3>Kalhoty</h3>
+
+            <a href="man-category.html?category=Kalhoty">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- SAKA -->
+        <div class="man-category" id="saka">
+
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700"
+            alt="Pánské sako">
+
+            <h3>Saka</h3>
+
+            <a href="man-category.html?category=Saka">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- OBUV -->
+        <div class="man-category" id="obuv">
+
+            <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=700"
+            alt="Pánská společenská obuv">
+
+            <h3>Společenská obuv</h3>
+
+            <a href="man-category.html?category=Společenská%20obuv">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- DOPLŇKY -->
+        <div class="man-category" id="doplnky">
+
+            <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=700"
+            alt="Pánské módní doplňky">
+
+            <h3>Doplňky</h3>
+
+            <a href="accessories.html">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPODNÍ ČÁST STRÁNKY -->
+<footer id="kontakt">
+
+    <h2>ÉLÉGANCE</h2>
+
+    <p>Pánská móda s elegancí.</p>
+
+    <p>Kontakt: info@elegance.cz</p>
+
+    <p>
+        <a href="index.html" class="footer-home">
+            ZPĚT NA HLAVNÍ STRÁNKU
+        </a>
+    </p>
+
+    <p>© 2026 ÉLÉGANCE</p>
+
+</footer>
+
+<!-- Načte společné funkce stránky. -->
+<script src="js/script.js"></script>
+</body>
+</html>

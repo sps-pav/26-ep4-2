@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | Košík</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-top">
+        <form class="header-search" action="search.html" method="get" role="search">
+            <button type="submit" aria-label="Vyhledat">⌕</button>
+            <input type="search" name="q" placeholder="Hledat" aria-label="Vyhledat produkty">
+            <div class="search-suggestions" aria-label="Návrhy vyhledávání"></div>
+        </form>
+        <a href="index.html" class="logo">ÉLÉGANCE</a>
+        <div class="header-actions">
+            <a href="account.html" class="account-link">Účet</a>
+            <a href="favorites.html" class="favorites-link">♡ Oblíbené (<span class="favorites-count">0</span>)</a>
+            <a href="cart.html" class="cart-link">Košík (<span class="cart-count">0</span>)</a>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="nav-item"><a href="woman.html">ŽENA</a></div>
+        <div class="nav-item"><a href="man.html">MUŽ</a></div>
+        <div class="nav-item"><a href="accessories.html">DOPLŇKY</a></div>
+        <div class="nav-item"><a href="index.html#onas">O NÁS</a></div>
+    </nav>
+</header>
+
+<main class="cart-page">
+    <h1 class="section-title">Košík</h1>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-summary">
+        <strong>Celkem: <span id="cart-total">0 Kč</span></strong>
+        <button type="button" class="cart-clear-button" id="cart-clear">Vyprázdnit košík</button>
+        <button type="button" class="cart-checkout-button" id="cart-checkout">Pokračovat k objednávce</button>
+    </div>
+    <section class="checkout-panel" id="checkout-panel" hidden>
+        <h2>Doručovací údaje</h2>
+        <form id="checkout-form" class="auth-form">
+            <label for="checkout-name">Jméno a příjmení</label>
+            <input id="checkout-name" name="name" type="text" required>
+            <label for="checkout-email">E-mail</label>
+            <input id="checkout-email" name="email" type="email" required>
+            <label for="checkout-address">Adresa</label>
+            <input id="checkout-address" name="address" type="text" required>
+            <label for="checkout-phone">Telefon</label>
+            <input id="checkout-phone" name="phone" type="tel" required>
+            <p id="checkout-message" class="auth-message" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Dokončit objednávku</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <h2>ÉLÉGANCE</h2>
+    <p>Společenská móda s elegancí.</p>
+    <p>© 2026 ÉLÉGANCE</p>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

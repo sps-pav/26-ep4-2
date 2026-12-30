@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <!-- Nastavení českého kódování. -->
+    <meta charset="UTF-8">
+    <!-- Nastavení mobilního a responzivního zobrazení. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉLÉGANCE | Doplňky</title>
+
+    <!-- Sdílený vzhled stránky z CSS souboru. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HLAVIČKA A NAVIGAČNÍ MENU -->
+<header class="site-header">
+
+    <div class="header-top">
+
+        <form class="header-search" action="search.html" method="get" role="search">
+            <button type="submit" aria-label="Vyhledat">⌕</button>
+            <input type="search" name="q" placeholder="Hledat" aria-label="Vyhledat produkty">
+            <div class="search-suggestions" aria-label="Návrhy vyhledávání"></div>
+        </form>
+
+        <a href="index.html" class="logo">ÉLÉGANCE</a>
+
+        <div class="header-actions">
+            <a href="account.html" class="account-link">Účet</a>
+            <a href="favorites.html" class="favorites-link">♡ Oblíbené (<span class="favorites-count">0</span>)</a>
+            <a href="cart.html" class="cart-link">Košík (<span class="cart-count">0</span>)</a>
+        </div>
+
+    </div>
+
+    <!-- NAVIGAČNÍ MENU -->
+    <nav class="main-nav">
+
+        <div class="nav-item">
+            <a href="woman.html">ŽENA</a>
+
+            <div class="mega-menu">
+                <div class="menu-column">
+                    <h3>OBLEČENÍ</h3>
+                    <a href="woman-category.html?category=Šaty">Šaty</a>
+                    <a href="woman-category.html?category=Sukně">Sukně</a>
+                    <a href="woman-category.html?category=Kalhoty">Kalhoty</a>
+                    <a href="woman-category.html?category=Košile%20a%20halenky">Košile a halenky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>OBUV</h3>
+                    <a href="woman-category.html?category=Společenská%20obuv">Lodičky</a>
+                    <a href="woman-category.html?category=Společenská%20obuv">Sandály</a>
+                    <a href="woman-category.html?category=Společenská%20obuv">Baleríny</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>DOPLŇKY</h3>
+                    <a href="accessory-category.html?category=kabelky">Kabelky</a>
+                    <a href="accessory-category.html?category=sperky">Šperky</a>
+                    <a href="accessory-category.html?category=pasky">Pásky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>KOLEKCE</h3>
+                    <a href="woman.html">Novinky</a>
+                    <a href="woman.html">Plesová sezóna</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-item">
+            <a href="man.html">MUŽ</a>
+
+            <div class="mega-menu">
+                <div class="menu-column">
+                    <h3>OBLEČENÍ</h3>
+                    <a href="man-category.html?category=Obleky">Obleky</a>
+                    <a href="man-category.html?category=Košile">Košile</a>
+                    <a href="man-category.html?category=Kalhoty">Kalhoty</a>
+                    <a href="man-category.html?category=Saka">Saka</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>OBUV</h3>
+                    <a href="man-category.html?category=Společenská%20obuv">Společenské boty</a>
+                    <a href="man-category.html?category=Společenská%20obuv">Polobotky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>DOPLŇKY</h3>
+                    <a href="accessory-category.html?category=kravaty">Kravaty</a>
+                    <a href="accessory-category.html?category=motylky">Motýlky</a>
+                    <a href="accessory-category.html?category=hodinky">Hodinky</a>
+                </div>
+
+                <div class="menu-column">
+                    <h3>KOLEKCE</h3>
+                    <a href="man.html">Novinky</a>
+                    <a href="man.html">Společenská móda</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-item">
+            <a href="accessories.html">DOPLŇKY</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="#">NOVINKY</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="designer.html">NÁVRHÁŘ</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="index.html#onas">O NÁS</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="index.html">DOMŮ</a>
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- ÚVODNÍ ČÁST -->
+<section class="accessories-hero">
+
+    <div class="accessories-hero-content">
+
+        <h1>Doplňky</h1>
+
+        <p>
+            Dokonalé detaily, které tvoří jedinečný styl.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- KATEGORIE DOPLŇKŮ -->
+<section class="accessories-categories">
+
+    <h2 class="section-title">Doplňky pro každý styl</h2>
+
+    <p class="section-description">
+        Dolaďte svůj vzhled elegantními a nadčasovými doplňky.
+    </p>
+
+    <div class="accessory-filters" aria-label="Filtry doplňků">
+
+        <div class="filter-group">
+            <span class="filter-label">KATEGORIE</span>
+
+            <div class="filter-buttons">
+                <button type="button" class="filter-button active" data-category="all">Vše</button>
+                <button type="button" class="filter-button" data-category="kabelky">Kabelky</button>
+                <button type="button" class="filter-button" data-category="sperky">Šperky</button>
+                <button type="button" class="filter-button" data-category="hodinky">Hodinky</button>
+                <button type="button" class="filter-button" data-category="kravaty">Kravaty</button>
+                <button type="button" class="filter-button" data-category="motylky">Motýlky</button>
+                <button type="button" class="filter-button" data-category="pasky">Pásky</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <span class="filter-label">BARVA</span>
+
+            <div class="filter-buttons">
+                <button type="button" class="filter-button active" data-color="all">Všechny</button>
+                <button type="button" class="filter-button" data-color="cerna">Černá</button>
+                <button type="button" class="filter-button" data-color="bila">Bílá</button>
+                <button type="button" class="filter-button" data-color="modra">Modrá</button>
+                <button type="button" class="filter-button" data-color="hneda">Hnědá</button>
+                <button type="button" class="filter-button" data-color="zlata">Zlatá</button>
+                <button type="button" class="filter-button" data-color="stribrna">Stříbrná</button>
+            </div>
+        </div>
+
+        <p id="filter-result" class="filter-result" aria-live="polite"></p>
+
+    </div>
+
+    <div class="accessories-category-container">
+
+        <!-- KABELKY -->
+        <div class="accessories-category" id="kabelky" data-category="kabelky" data-colors="cerna bila modra">
+
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
+            alt="Elegantní kabelka">
+
+            <h3>Kabelky</h3>
+
+            <!-- Odkaz otevře samostatnou stránku kategorií kabelky. -->
+            <a href="accessory-category.html?category=kabelky">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- ŠPERKY -->
+        <div class="accessories-category" id="sperky" data-category="sperky" data-colors="zlata stribrna bila">
+
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"
+            alt="Elegantní šperky">
+
+            <h3>Šperky</h3>
+
+            <a href="accessory-category.html?category=sperky">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- HODINKY -->
+        <div class="accessories-category" id="hodinky" data-category="hodinky" data-colors="cerna bila modra stribrna">
+
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+            alt="Náramkové hodinky">
+
+            <h3>Hodinky</h3>
+
+            <a href="accessory-category.html?category=hodinky">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- KRAVATY -->
+        <div class="accessories-category" id="kravaty" data-category="kravaty" data-colors="cerna bila modra">
+
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700"
+            alt="Pánská kravata">
+
+            <h3>Kravaty</h3>
+
+            <a href="accessory-category.html?category=kravaty">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- MOTÝLKY -->
+        <div class="accessories-category" id="motylky" data-category="motylky" data-colors="cerna bila modra">
+
+            <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=700"
+            alt="Pánské módní doplňky">
+
+            <h3>Motýlky</h3>
+
+            <a href="accessory-category.html?category=motylky">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+        <!-- PÁSKY -->
+        <div class="accessories-category" id="pasky" data-category="pasky" data-colors="cerna hneda bila">
+
+            <img src="https://images.unsplash.com/photo-1624222247344-550fb8d8f6c2?w=700"
+            alt="Kožený pásek">
+
+            <h3>Pásky</h3>
+
+            <a href="accessory-category.html?category=pasky">PROHLÉDNOUT KOLEKCI →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PATIČKA -->
+<footer id="kontakt">
+
+    <h2>ÉLÉGANCE</h2>
+
+    <p>Elegantní doplňky pro každý okamžik.</p>
+
+    <p>Kontakt: info@elegance.cz</p>
+
+    <p>
+        <a href="index.html" class="footer-home">
+            ZPĚT NA HLAVNÍ STRÁNKU
+        </a>
+    </p>
+
+    <p>© 2026 ÉLÉGANCE</p>
+
+</footer>
+
+<!-- Načte společné funkce filtrů a košíku. -->
+<script src="js/script.js"></script>
+</body>
+</html>

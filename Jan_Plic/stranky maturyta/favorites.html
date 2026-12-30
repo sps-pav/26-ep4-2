@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | Oblíbené</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-top">
+        <form class="header-search" action="search.html" method="get" role="search">
+            <button type="submit" aria-label="Vyhledat">⌕</button>
+            <input type="search" name="q" placeholder="Hledat" aria-label="Vyhledat produkty">
+            <div class="search-suggestions" aria-label="Návrhy vyhledávání"></div>
+        </form>
+        <a href="index.html" class="logo">ÉLÉGANCE</a>
+        <div class="header-actions">
+            <a href="account.html" class="account-link">Účet</a>
+            <a href="favorites.html" class="favorites-link">♡ Oblíbené (<span class="favorites-count">0</span>)</a>
+            <a href="cart.html" class="cart-link">Košík (<span class="cart-count">0</span>)</a>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="nav-item"><a href="woman.html">ŽENA</a></div>
+        <div class="nav-item"><a href="man.html">MUŽ</a></div>
+        <div class="nav-item"><a href="accessories.html">DOPLŇKY</a></div>
+        <div class="nav-item"><a href="index.html#onas">O NÁS</a></div>
+    </nav>
+</header>
+
+<main class="cart-page">
+    <h1 class="section-title">Oblíbené produkty</h1>
+    <p class="section-description">Produkty, které jste si uložili kliknutím na srdíčko.</p>
+    <div id="favorites-items" class="products-container"></div>
+</main>
+
+<footer>
+    <h2>ÉLÉGANCE</h2>
+    <p>Společenská móda s elegancí.</p>
+    <p>© 2026 ÉLÉGANCE</p>
+</footer>
+<script src="js/script.js"></script> 
+</body>
+</html>
